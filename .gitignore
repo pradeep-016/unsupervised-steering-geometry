@@ -1,0 +1,9 @@
+# Local archives / backups (do not publish to GitHub)
+old/
+backup/
+
+# Python / Jupyter noise
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env

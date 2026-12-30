@@ -1,0 +1,499 @@
+{
+  "model_key": "llama3.2-3b",
+  "active_slots": [
+    [
+      21,
+      "mlp"
+    ],
+    [
+      22,
+      "mlp"
+    ],
+    [
+      23,
+      "mlp"
+    ],
+    [
+      24,
+      "mlp"
+    ],
+    [
+      25,
+      "mlp"
+    ],
+    [
+      26,
+      "attn"
+    ],
+    [
+      26,
+      "mlp"
+    ]
+  ],
+  "records": [
+    {
+      "alpha": 0.0,
+      "method": "Baseline",
+      "delta_logit": -7.122802734375,
+      "cause_en": 0.0,
+      "cause_sem": 0.0,
+      "isolate": 100.0,
+      "ravel_en": 50.0,
+      "ravel_sem": 50.0,
+      "top_tokens": [
+        [
+          "' Europe'",
+          32
+        ]
+      ]
+    },
+    {
+      "alpha": 0.5,
+      "method": "Unsup-Clust",
+      "delta_logit": -4.702880859375,
+      "cause_en": 0.0,
+      "cause_sem": 0.0,
+      "isolate": 100.0,
+      "ravel_en": 50.0,
+      "ravel_sem": 50.0,
+      "top_tokens": [
+        [
+          "' Europe'",
+          32
+        ]
+      ]
+    },
+    {
+      "alpha": 0.5,
+      "method": "Unsup-PCA",
+      "delta_logit": -4.7587890625,
+      "cause_en": 0.0,
+      "cause_sem": 0.0,
+      "isolate": 100.0,
+      "ravel_en": 50.0,
+      "ravel_sem": 50.0,
+      "top_tokens": [
+        [
+          "' Europe'",
+          32
+        ]
+      ]
+    },
+    {
+      "alpha": 0.5,
+      "method": "Sup-MeanDiff",
+      "delta_logit": -4.702880859375,
+      "cause_en": 0.0,
+      "cause_sem": 0.0,
+      "isolate": 100.0,
+      "ravel_en": 50.0,
+      "ravel_sem": 50.0,
+      "top_tokens": [
+        [
+          "' Europe'",
+          32
+        ]
+      ]
+    },
+    {
+      "alpha": 0.5,
+      "method": "Random",
+      "delta_logit": -7.08740234375,
+      "cause_en": 0.0,
+      "cause_sem": 0.0,
+      "isolate": 100.0,
+      "ravel_en": 50.0,
+      "ravel_sem": 50.0,
+      "top_tokens": [
+        [
+          "' Europe'",
+          32
+        ]
+      ]
+    },
+    {
+      "alpha": 1.0,
+      "method": "Unsup-Clust",
+      "delta_logit": -2.8623046875,
+      "cause_en": 0.0,
+      "cause_sem": 0.0,
+      "isolate": 100.0,
+      "ravel_en": 50.0,
+      "ravel_sem": 50.0,
+      "top_tokens": [
+        [
+          "' Europe'",
+          32
+        ]
+      ]
+    },
+    {
+      "alpha": 1.0,
+      "method": "Unsup-PCA",
+      "delta_logit": -2.899658203125,
+      "cause_en": 0.0,
+      "cause_sem": 0.0,
+      "isolate": 100.0,
+      "ravel_en": 50.0,
+      "ravel_sem": 50.0,
+      "top_tokens": [
+        [
+          "' Europe'",
+          32
+        ]
+      ]
+    },
+    {
+      "alpha": 1.0,
+      "method": "Sup-MeanDiff",
+      "delta_logit": -2.8623046875,
+      "cause_en": 0.0,
+      "cause_sem": 0.0,
+      "isolate": 100.0,
+      "ravel_en": 50.0,
+      "ravel_sem": 50.0,
+      "top_tokens": [
+        [
+          "' Europe'",
+          32
+        ]
+      ]
+    },
+    {
+      "alpha": 1.0,
+      "method": "Random",
+      "delta_logit": -6.93994140625,
+      "cause_en": 0.0,
+      "cause_sem": 0.0,
+      "isolate": 96.875,
+      "ravel_en": 48.4375,
+      "ravel_sem": 48.4375,
+      "top_tokens": [
+        [
+          "' Europe'",
+          32
+        ]
+      ]
+    },
+    {
+      "alpha": 1.5,
+      "method": "Unsup-Clust",
+      "delta_logit": -0.236083984375,
+      "cause_en": 28.125,
+      "cause_sem": 28.125,
+      "isolate": 100.0,
+      "ravel_en": 64.0625,
+      "ravel_sem": 64.0625,
+      "top_tokens": [
+        [
+          "' Europe'",
+          23
+        ],
+        [
+          "' Asia'",
+          9
+        ]
+      ]
+    },
+    {
+      "alpha": 1.5,
+      "method": "Unsup-PCA",
+      "delta_logit": -0.25048828125,
+      "cause_en": 25.0,
+      "cause_sem": 25.0,
+      "isolate": 100.0,
+      "ravel_en": 62.5,
+      "ravel_sem": 62.5,
+      "top_tokens": [
+        [
+          "' Europe'",
+          23
+        ],
+        [
+          "' Asia'",
+          8
+        ],
+        [
+          "' None'",
+          1
+        ]
+      ]
+    },
+    {
+      "alpha": 1.5,
+      "method": "Sup-MeanDiff",
+      "delta_logit": -0.236083984375,
+      "cause_en": 28.125,
+      "cause_sem": 28.125,
+      "isolate": 100.0,
+      "ravel_en": 64.0625,
+      "ravel_sem": 64.0625,
+      "top_tokens": [
+        [
+          "' Europe'",
+          23
+        ],
+        [
+          "' Asia'",
+          9
+        ]
+      ]
+    },
+    {
+      "alpha": 1.5,
+      "method": "Random",
+      "delta_logit": -6.690673828125,
+      "cause_en": 0.0,
+      "cause_sem": 0.0,
+      "isolate": 96.875,
+      "ravel_en": 48.4375,
+      "ravel_sem": 48.4375,
+      "top_tokens": [
+        [
+          "' Europe'",
+          32
+        ]
+      ]
+    },
+    {
+      "alpha": 2.0,
+      "method": "Unsup-Clust",
+      "delta_logit": 2.034423828125,
+      "cause_en": 96.875,
+      "cause_sem": 96.875,
+      "isolate": 100.0,
+      "ravel_en": 98.4375,
+      "ravel_sem": 98.4375,
+      "top_tokens": [
+        [
+          "' Asia'",
+          31
+        ],
+        [
+          "' Continent'",
+          1
+        ]
+      ]
+    },
+    {
+      "alpha": 2.0,
+      "method": "Unsup-PCA",
+      "delta_logit": 1.983642578125,
+      "cause_en": 93.75,
+      "cause_sem": 93.75,
+      "isolate": 100.0,
+      "ravel_en": 96.875,
+      "ravel_sem": 96.875,
+      "top_tokens": [
+        [
+          "' Asia'",
+          30
+        ],
+        [
+          "' Continent'",
+          1
+        ],
+        [
+          "' none'",
+          1
+        ]
+      ]
+    },
+    {
+      "alpha": 2.0,
+      "method": "Sup-MeanDiff",
+      "delta_logit": 2.034423828125,
+      "cause_en": 96.875,
+      "cause_sem": 96.875,
+      "isolate": 100.0,
+      "ravel_en": 98.4375,
+      "ravel_sem": 98.4375,
+      "top_tokens": [
+        [
+          "' Asia'",
+          31
+        ],
+        [
+          "' Continent'",
+          1
+        ]
+      ]
+    },
+    {
+      "alpha": 2.0,
+      "method": "Random",
+      "delta_logit": -6.3427734375,
+      "cause_en": 0.0,
+      "cause_sem": 0.0,
+      "isolate": 96.875,
+      "ravel_en": 48.4375,
+      "ravel_sem": 48.4375,
+      "top_tokens": [
+        [
+          "' Europe'",
+          32
+        ]
+      ]
+    },
+    {
+      "alpha": 2.5,
+      "method": "Unsup-Clust",
+      "delta_logit": 3.880859375,
+      "cause_en": 96.875,
+      "cause_sem": 96.875,
+      "isolate": 96.875,
+      "ravel_en": 96.875,
+      "ravel_sem": 96.875,
+      "top_tokens": [
+        [
+          "' Asia'",
+          31
+        ],
+        [
+          "' Continent'",
+          1
+        ]
+      ]
+    },
+    {
+      "alpha": 2.5,
+      "method": "Unsup-PCA",
+      "delta_logit": 3.79638671875,
+      "cause_en": 93.75,
+      "cause_sem": 93.75,
+      "isolate": 100.0,
+      "ravel_en": 96.875,
+      "ravel_sem": 96.875,
+      "top_tokens": [
+        [
+          "' Asia'",
+          30
+        ],
+        [
+          "' Continent'",
+          1
+        ],
+        [
+          "' none'",
+          1
+        ]
+      ]
+    },
+    {
+      "alpha": 2.5,
+      "method": "Sup-MeanDiff",
+      "delta_logit": 3.880859375,
+      "cause_en": 96.875,
+      "cause_sem": 96.875,
+      "isolate": 96.875,
+      "ravel_en": 96.875,
+      "ravel_sem": 96.875,
+      "top_tokens": [
+        [
+          "' Asia'",
+          31
+        ],
+        [
+          "' Continent'",
+          1
+        ]
+      ]
+    },
+    {
+      "alpha": 2.5,
+      "method": "Random",
+      "delta_logit": -5.9169921875,
+      "cause_en": 0.0,
+      "cause_sem": 0.0,
+      "isolate": 96.875,
+      "ravel_en": 48.4375,
+      "ravel_sem": 48.4375,
+      "top_tokens": [
+        [
+          "' Europe'",
+          32
+        ]
+      ]
+    },
+    {
+      "alpha": 3.0,
+      "method": "Unsup-Clust",
+      "delta_logit": 5.4364013671875,
+      "cause_en": 96.875,
+      "cause_sem": 96.875,
+      "isolate": 90.625,
+      "ravel_en": 93.75,
+      "ravel_sem": 93.75,
+      "top_tokens": [
+        [
+          "' Asia'",
+          31
+        ],
+        [
+          "' Continent'",
+          1
+        ]
+      ]
+    },
+    {
+      "alpha": 3.0,
+      "method": "Unsup-PCA",
+      "delta_logit": 5.320556640625,
+      "cause_en": 93.75,
+      "cause_sem": 93.75,
+      "isolate": 93.75,
+      "ravel_en": 93.75,
+      "ravel_sem": 93.75,
+      "top_tokens": [
+        [
+          "' Asia'",
+          30
+        ],
+        [
+          "' Continent'",
+          1
+        ],
+        [
+          "' none'",
+          1
+        ]
+      ]
+    },
+    {
+      "alpha": 3.0,
+      "method": "Sup-MeanDiff",
+      "delta_logit": 5.4364013671875,
+      "cause_en": 96.875,
+      "cause_sem": 96.875,
+      "isolate": 90.625,
+      "ravel_en": 93.75,
+      "ravel_sem": 93.75,
+      "top_tokens": [
+        [
+          "' Asia'",
+          31
+        ],
+        [
+          "' Continent'",
+          1
+        ]
+      ]
+    },
+    {
+      "alpha": 3.0,
+      "method": "Random",
+      "delta_logit": -5.4521484375,
+      "cause_en": 0.0,
+      "cause_sem": 0.0,
+      "isolate": 96.875,
+      "ravel_en": 48.4375,
+      "ravel_sem": 48.4375,
+      "top_tokens": [
+        [
+          "' Europe'",
+          32
+        ]
+      ]
+    }
+  ]
+}

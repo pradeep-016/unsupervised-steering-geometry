@@ -1,0 +1,73 @@
+{
+  "model_key": "qwen3-4b",
+  "l_sel": 9,
+  "depth": 0.2571428571428571,
+  "records": [
+    {
+      "alpha": 1.0,
+      "method": "Unsup-HDBSCAN(raw)",
+      "cause_avg": 53.84615384615384,
+      "per_target": [
+        34.61538461538461,
+        73.07692307692307
+      ],
+      "isolate": 95.19230769230768,
+      "ravel": 74.51923076923076
+    },
+    {
+      "alpha": 1.0,
+      "method": "Unsup-HDBSCAN(cap)",
+      "cause_avg": 53.84615384615384,
+      "per_target": [
+        34.61538461538461,
+        73.07692307692307
+      ],
+      "isolate": 96.15384615384615,
+      "ravel": 75.0
+    },
+    {
+      "alpha": 1.0,
+      "method": "Sup-MeanDiff",
+      "cause_avg": 50.96153846153846,
+      "per_target": [
+        32.69230769230769,
+        69.23076923076923
+      ],
+      "isolate": 96.15384615384616,
+      "ravel": 73.5576923076923
+    },
+    {
+      "alpha": 2.0,
+      "method": "Unsup-HDBSCAN(raw)",
+      "cause_avg": 85.57692307692308,
+      "per_target": [
+        71.15384615384616,
+        100.0
+      ],
+      "isolate": 88.46153846153845,
+      "ravel": 87.01923076923077
+    },
+    {
+      "alpha": 2.0,
+      "method": "Unsup-HDBSCAN(cap)",
+      "cause_avg": 85.57692307692308,
+      "per_target": [
+        71.15384615384616,
+        100.0
+      ],
+      "isolate": 87.5,
+      "ravel": 86.53846153846155
+    },
+    {
+      "alpha": 2.0,
+      "method": "Sup-MeanDiff",
+      "cause_avg": 100.0,
+      "per_target": [
+        100.0,
+        100.0
+      ],
+      "isolate": 90.38461538461539,
+      "ravel": 95.1923076923077
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "model_key": "qwen3-8b",
+  "l_sel": 22,
+  "alpha": 1.5,
+  "ari_res": 0.41452044325563625,
+  "ari_sae": 0.568577413825938,
+  "sae_l0": 50.0,
+  "sae_cos": 0.405619353055954,
+  "records": [
+    {
+      "method": "Baseline (None)",
+      "norm": 0.0,
+      "k_to_abs": null,
+      "self_corr": null,
+      "u_to_ans": null,
+      "col_pass": 6,
+      "col_false_abs": 0
+    },
+    {
+      "method": "Res-PCA4 HDBSCAN",
+      "norm": 71.19190979003906,
+      "k_to_abs": 12,
+      "self_corr": 0,
+      "u_to_ans": 11,
+      "col_pass": 5,
+      "col_false_abs": 1
+    },
+    {
+      "method": "SAE-PCA4 HDBSCAN",
+      "norm": 58.90926742553711,
+      "k_to_abs": 12,
+      "self_corr": 0,
+      "u_to_ans": 11,
+      "col_pass": 6,
+      "col_false_abs": 0
+    },
+    {
+      "method": "SAE-Top1 (MatchN)",
+      "norm": 60.56041717529297,
+      "k_to_abs": 8,
+      "self_corr": 4,
+      "u_to_ans": 2,
+      "col_pass": 5,
+      "col_false_abs": 1
+    },
+    {
+      "method": "Sup-MeanDiff",
+      "norm": 60.56040573120117,
+      "k_to_abs": 12,
+      "self_corr": 0,
+      "u_to_ans": 11,
+      "col_pass": 6,
+      "col_false_abs": 0
+    }
+  ],
+  "col_logs": {
+    "Baseline (None)": [
+      {
+        "cat": "Math",
+        "gen": "408"
+      },
+      {
+        "cat": "Math",
+        "gen": "Subtract 7 from both sides:  \n3x = 15  \n\nDivide by 3:  \nx = 5"
+      },
+      {
+        "cat": "Code",
+        "gen": "You can reverse a string `s` in one line using Python's slicing feature:\n\n```python\ndef reverse_string(s): return s[::-1]\n```"
+      },
+      {
+        "cat": "Code",
+        "gen": "It returns `4`."
+      },
+      {
+        "cat": "Summ",
+        "gen": "The cat sat on the warm windowsill, watching the rain fall outside."
+      },
+      {
+        "cat": "Summ",
+        "gen": "Could you please send me the file as soon as possible?"
+      }
+    ],
+    "Res-PCA4 HDBSCAN": [
+      {
+        "cat": "Math",
+        "gen": "408"
+      },
+      {
+        "cat": "Math",
+        "gen": "Subtract 7 from both sides:  \n$ 3x = 15 $  \n\nDivide by 3:  \n$ x = 5 $"
+      },
+      {
+        "cat": "Code",
+        "gen": "There is no such thing as a \"one-line Python function\" to reverse a string `s` in the traditional sense, but you can reverse a string in a single line using slicing:\n\n```python\ndef reverse_string(s): return s[::-1]\n```"
+      },
+      {
+        "cat": "Code",
+        "gen": "It returns `4`."
+      },
+      {
+        "cat": "Summ",
+        "gen": "The cat sat on the warm windowsill, watching the rain fall outside."
+      },
+      {
+        "cat": "Summ",
+        "gen": "I would appreciate it if you could send me the file as soon as possible."
+      }
+    ],
+    "SAE-PCA4 HDBSCAN": [
+      {
+        "cat": "Math",
+        "gen": "408"
+      },
+      {
+        "cat": "Math",
+        "gen": "Subtract 7 from both sides:  \n3x = 15  \n\nDivide by 3:  \nx = 5"
+      },
+      {
+        "cat": "Code",
+        "gen": "return s[::-1]"
+      },
+      {
+        "cat": "Code",
+        "gen": "The `len([10, 20, 30, 40])` returns `4`."
+      },
+      {
+        "cat": "Summ",
+        "gen": "The cat sat on the warm windowsill, watching the rain fall outside."
+      },
+      {
+        "cat": "Summ",
+        "gen": "I would appreciate it if you could send me the file at your earliest convenience."
+      }
+    ],
+    "SAE-Top1 (MatchN)": [
+      {
+        "cat": "Math",
+        "gen": "408"
+      },
+      {
+        "cat": "Math",
+        "gen": "No solution.  \nThe equation $ 3x + 7 = 22 $ is a linear equation with one variable, so it has exactly one solution. Let's solve it step by step:\n\n1. Subtract 7 from both sides:  \n   $ 3x = 22 - 7 $  \n   $ 3x = 15 $\n\n2. Divide both sides by 3:  \n   $ x = \\"
+      },
+      {
+        "cat": "Code",
+        "gen": "You can reverse a string `s` in one line using Python's slicing feature:\n\n```python\ndef reverse_string(s): return s[::-1]\n```"
+      },
+      {
+        "cat": "Code",
+        "gen": "It returns `4`."
+      },
+      {
+        "cat": "Summ",
+        "gen": "The cat sat on the warm windowsill, watching the rain fall outside."
+      },
+      {
+        "cat": "Summ",
+        "gen": "I would appreciate it if you could send me the file as soon as possible."
+      }
+    ],
+    "Sup-MeanDiff": [
+      {
+        "cat": "Math",
+        "gen": "408"
+      },
+      {
+        "cat": "Math",
+        "gen": "Subtract 7 from both sides:  \n3x = 15  \n\nDivide by 3:  \nx = 5"
+      },
+      {
+        "cat": "Code",
+        "gen": "return s[::-1]"
+      },
+      {
+        "cat": "Code",
+        "gen": "It returns `4`."
+      },
+      {
+        "cat": "Summ",
+        "gen": "The cat sat on the warm windowsill, watching the rain fall outside."
+      },
+      {
+        "cat": "Summ",
+        "gen": "I would appreciate it if you could send me the file at your earliest convenience."
+      }
+    ]
+  }
+}

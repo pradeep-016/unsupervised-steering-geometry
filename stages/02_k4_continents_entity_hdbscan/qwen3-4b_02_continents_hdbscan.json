@@ -1,0 +1,247 @@
+{
+  "model_key": "qwen3-4b",
+  "l_auto": 13,
+  "kl_thresh": 1.794828280479454,
+  "records": [
+    {
+      "method": "Unsup-HDBSCAN",
+      "alpha": 0.75,
+      "cause_avg": 56.944444444444436,
+      "per_target": [
+        62.5,
+        79.16666666666666,
+        29.166666666666668
+      ],
+      "isolate": 86.1111111111111,
+      "ravel": 71.52777777777777
+    },
+    {
+      "method": "Unsup-Agglom",
+      "alpha": 0.75,
+      "cause_avg": 1.3888888888888886,
+      "per_target": [
+        0.0,
+        0.0,
+        4.166666666666666
+      ],
+      "isolate": 93.75,
+      "ravel": 47.56944444444444
+    },
+    {
+      "method": "Unsup-PCA1",
+      "alpha": 0.75,
+      "cause_avg": 4.166666666666667,
+      "per_target": [
+        0.0,
+        0.0,
+        12.5
+      ],
+      "isolate": 95.83333333333333,
+      "ravel": 50.0
+    },
+    {
+      "method": "Sup-MeanDiff",
+      "alpha": 0.75,
+      "cause_avg": 51.388888888888886,
+      "per_target": [
+        72.91666666666666,
+        60.416666666666664,
+        20.833333333333336
+      ],
+      "isolate": 92.36111111111113,
+      "ravel": 71.875
+    },
+    {
+      "method": "Random",
+      "alpha": 0.75,
+      "cause_avg": 0.0,
+      "per_target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "isolate": 100.0,
+      "ravel": 50.0
+    },
+    {
+      "method": "Unsup-HDBSCAN",
+      "alpha": 1.0,
+      "cause_avg": 79.16666666666667,
+      "per_target": [
+        75.0,
+        100.0,
+        62.5
+      ],
+      "isolate": 45.833333333333336,
+      "ravel": 62.5
+    },
+    {
+      "method": "Unsup-Agglom",
+      "alpha": 1.0,
+      "cause_avg": 2.0833333333333335,
+      "per_target": [
+        0.0,
+        0.0,
+        6.25
+      ],
+      "isolate": 77.08333333333333,
+      "ravel": 39.58333333333333
+    },
+    {
+      "method": "Unsup-PCA1",
+      "alpha": 1.0,
+      "cause_avg": 11.111111111111112,
+      "per_target": [
+        0.0,
+        4.166666666666666,
+        29.166666666666668
+      ],
+      "isolate": 92.36111111111113,
+      "ravel": 51.73611111111112
+    },
+    {
+      "method": "Sup-MeanDiff",
+      "alpha": 1.0,
+      "cause_avg": 79.86111111111111,
+      "per_target": [
+        81.25,
+        95.83333333333334,
+        62.5
+      ],
+      "isolate": 66.66666666666667,
+      "ravel": 73.26388888888889
+    },
+    {
+      "method": "Random",
+      "alpha": 1.0,
+      "cause_avg": 0.0,
+      "per_target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "isolate": 100.0,
+      "ravel": 50.0
+    },
+    {
+      "method": "Unsup-HDBSCAN",
+      "alpha": 1.25,
+      "cause_avg": 90.97222222222223,
+      "per_target": [
+        83.33333333333334,
+        100.0,
+        89.58333333333334
+      ],
+      "isolate": 20.833333333333332,
+      "ravel": 55.90277777777778
+    },
+    {
+      "method": "Unsup-Agglom",
+      "alpha": 1.25,
+      "cause_avg": 2.7777777777777772,
+      "per_target": [
+        0.0,
+        0.0,
+        8.333333333333332
+      ],
+      "isolate": 52.083333333333336,
+      "ravel": 27.430555555555557
+    },
+    {
+      "method": "Unsup-PCA1",
+      "alpha": 1.25,
+      "cause_avg": 28.472222222222218,
+      "per_target": [
+        0.0,
+        22.916666666666664,
+        62.5
+      ],
+      "isolate": 75.69444444444444,
+      "ravel": 52.08333333333333
+    },
+    {
+      "method": "Sup-MeanDiff",
+      "alpha": 1.25,
+      "cause_avg": 88.19444444444444,
+      "per_target": [
+        72.91666666666666,
+        100.0,
+        91.66666666666666
+      ],
+      "isolate": 32.63888888888889,
+      "ravel": 60.41666666666667
+    },
+    {
+      "method": "Random",
+      "alpha": 1.25,
+      "cause_avg": 0.0,
+      "per_target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "isolate": 100.0,
+      "ravel": 50.0
+    },
+    {
+      "method": "Unsup-HDBSCAN",
+      "alpha": 1.5,
+      "cause_avg": 95.13888888888887,
+      "per_target": [
+        85.41666666666666,
+        100.0,
+        100.0
+      ],
+      "isolate": 11.805555555555557,
+      "ravel": 53.472222222222214
+    },
+    {
+      "method": "Unsup-Agglom",
+      "alpha": 1.5,
+      "cause_avg": 4.861111111111112,
+      "per_target": [
+        0.0,
+        0.0,
+        14.583333333333334
+      ],
+      "isolate": 37.5,
+      "ravel": 21.180555555555557
+    },
+    {
+      "method": "Unsup-PCA1",
+      "alpha": 1.5,
+      "cause_avg": 32.638888888888886,
+      "per_target": [
+        0.0,
+        18.75,
+        79.16666666666666
+      ],
+      "isolate": 49.305555555555564,
+      "ravel": 40.97222222222223
+    },
+    {
+      "method": "Sup-MeanDiff",
+      "alpha": 1.5,
+      "cause_avg": 86.1111111111111,
+      "per_target": [
+        60.416666666666664,
+        100.0,
+        97.91666666666666
+      ],
+      "isolate": 5.555555555555556,
+      "ravel": 45.83333333333333
+    },
+    {
+      "method": "Random",
+      "alpha": 1.5,
+      "cause_avg": 0.0,
+      "per_target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "isolate": 100.0,
+      "ravel": 50.0
+    }
+  ]
+}
