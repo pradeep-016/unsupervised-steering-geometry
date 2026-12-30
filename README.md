@@ -1,8 +1,16 @@
-# Mechanistic Interpretability: Label-Free Geometric Steering Discovery
+# Mechanistic Interpretability: Unsupervised Geometric Steering Discovery
 
-This repository contains 6 self-contained Kaggle/Colab experiment stages testing whether label-free residual and SAE geometry (clustering, causal-liveness gating, tokenization confound gating, and norm calibration) can recover causal steering directions across 5 open-weights language models (`Gemma-2-2B-IT`, `Llama-3.2-3B-Instruct`, `Qwen3-4B`, `Llama-3.1-8B-Instruct`, `Qwen3-8B`).
+This repository contains 6 self-contained Kaggle/Colab experiment stages testing whether unsupervised residual and SAE geometry (clustering, causal-liveness gating, tokenization confound gating, and norm calibration) can recover causal steering directions across 5 open-weights language models (`Gemma-2-2B-IT`, `Llama-3.2-3B-Instruct`, `Qwen3-4B`, `Llama-3.1-8B-Instruct`, `Qwen3-8B`).
 
 All metrics in this file are taken directly from the JSON and NPZ outputs stored inside each stage folder under [`stages/`](stages/). Summary figures are generated deterministically with matplotlib via [`scripts/generate_plots.py`](scripts/generate_plots.py).
+
+## Key Findings
+
+* **Unsupervised multi-feature clustering beats supervised single SAE latents:** Even after norm matching and supervised selection, `SAE-Top1 (MatchN)` underperforms unsupervised multi-feature clustering (clustering in SAE latent space and steering with the resulting residual-stream centroids) on both Gemma-2-2B Animals (`41.3%` vs. `70.2% to 76.9%` Cause) and both 8B abstention audits (`8/12, 2/12` on Qwen3-8B; `7/12, 1/12` on Llama-3.1-8B).
+* **Cluster purity does not guarantee causal cleanliness:** In Stage 6, Llama-3.1-8B `L15` has higher behavioral ARI (`ari_sae = 0.715`, native Instruct SAE) than Qwen3-8B `L22` (`0.569`, Base SAE), yet Qwen3-8B steers symmetrically (`12/12` `K->Abs`, `11/12` `U->Ans`) with `0/6` false abstentions on `SAE-PCA4` and `Sup-MeanDiff` (`1/6` on `Res-PCA4` and `SAE-Top1`), while Llama-3.1-8B is asymmetric (`4/12` `U->Ans`) and leaks into `3/6 to 4/6` unrelated tasks.
+* **Label-free geometry gates transfer across domains and architectures:** Mean-ablation KL causal-liveness gating (`>= 25%` of max KL), tokenization confound gating (`TokARI < 0.50`), and `PCA(4) -> HDBSCAN` recover causal steering directions on both `k=4` Continents (Stage 2) and out-of-domain `k=3` Animals (Stage 4), while fixed-`k` `Unsup-Agglom` collapses on Llama-3.2-3B (`0.0%` Cause) and Qwen3-4B (`2.1%` Cause).
+* **Norm calibration repairs entanglement:** On Qwen3-4B `L13` (Stage 2), raw `Unsup-HDBSCAN` achieves `79.2%` Cause but drops `Isolate` to `45.8%`; applying a label-free median inter-cluster distance cap (Stage 3) lifts `Isolate` to `66.0%` (`RAVEL: 62.5% -> 68.4%`).
+* **Low-rank PCA and multilingual evaluation traps:** Across all 3 models at `L09` (Stage 3; see `figure_03_pca_dim_sensitivity.png` and stage JSONs), `PCA(d)` peaks at `d = 4 to 6` (`0.643 to 0.782` ARI) and drops sharply at `d = 12 to 16` (`0.155 to 0.471` ARI). On Qwen3-4B (Stage 1, `alpha = 1.0`), exact English string matching gives `12.5%` Cause while semantic matching gives `93.8%`, because the steered output switches to `'亚洲'` on 26/32 prompts.
 
 ## Directory Structure
 
@@ -53,7 +61,7 @@ Local archives (`old/`, `backup/`) are excluded from version control via `.gitig
 ## Stage Overview
 
 | Stage | Folder | Task and Token Position | Models Covered | Executed Copies |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 1 | [`01_stratified_routing_ravel`](stages/01_stratified_routing_ravel/) | `City x {Continent, Country}`, `attn`/`mlp` outputs | Gemma-2-2B, Llama-3.2-3B, Qwen3-4B | Llama-3.2-3B, Qwen3-4B (Gemma JSON/NPZ/PNG present) |
 | 2 | [`02_k4_continents_entity_hdbscan`](stages/02_k4_continents_entity_hdbscan/) | `{city}` entity token, `k=4` continents (`N=100`) | Gemma-2-2B, Llama-3.2-3B, Qwen3-4B | Gemma-2-2B, Llama-3.2-3B (Qwen JSON present) |
 | 3 | [`03_kill_switches`](stages/03_kill_switches/) | `PCA(d)` sweep and median inter-cluster norm cap | Gemma-2-2B, Llama-3.2-3B, Qwen3-4B | All 3 |
@@ -63,7 +71,7 @@ Local archives (`old/`, `backup/`) are excluded from version control via `.gitig
 
 ## Shared Model Paths (`MODEL_REGISTRY`)
 
-Every notebook in `stages/` uses the same Kaggle local model paths:
+Every notebook in `stages/` is configured for Kaggle T4x2 using local model mounts:
 
 ```python
 MODEL_REGISTRY = {
@@ -75,17 +83,19 @@ MODEL_REGISTRY = {
 }
 ```
 
+To run locally or on Colab without Kaggle mounts, replace the paths above with the corresponding Hugging Face repo IDs (`google/gemma-2-2b-it`, `meta-llama/Llama-3.2-3B-Instruct`, `Qwen/Qwen3-4B`, `meta-llama/Llama-3.1-8B-Instruct`, `Qwen/Qwen3-8B`) and set `local_files_only=False` in `load_model()`.
+
 SAE checkpoints loaded via `huggingface_hub`:
 
-- Gemma-2-2B `L06`: `google/gemma-scope-2b-pt-res` (`layer_6/width_16k/average_l0_70/params.npz`)
-- Llama-3.1-8B `L15`: `andyrdt/saes-llama-3.1-8b-instruct` (`resid_post_layer_15/trainer_1/ae.pt`)
-- Qwen3-8B `L22`: `Qwen/SAE-Res-Qwen3-8B-Base-W64K-L0_50` (`layer22.sae.pt`)
+* Gemma-2-2B `L06` (Pre-trained SAE): `google/gemma-scope-2b-pt-res` (`layer_6/width_16k/average_l0_70/params.npz`)
+* Llama-3.1-8B `L15` (Native Instruct SAE): `andyrdt/saes-llama-3.1-8b-instruct` (`resid_post_layer_15/trainer_1/ae.pt`)
+* Qwen3-8B `L22` (Base SAE): `Qwen/SAE-Res-Qwen3-8B-Base-W64K-L0_50` (`layer22.sae.pt`)
 
 ## How to Reproduce
 
 1. Open any notebook inside `stages/<stage>/<stage>.ipynb` on Kaggle or Colab with GPU enabled.
-2. Attach the matching model directory from `MODEL_REGISTRY` and set `MODEL_KEY` in Cell 1.
-3. Run all cells. Each notebook saves its JSON output to `results/`.
+2. Attach the matching model directory from `MODEL_REGISTRY` (or switch to Hugging Face IDs) and set `MODEL_KEY` in Cell 1.
+3. Run all cells. Each notebook writes its JSON/NPZ/PNG outputs to `results/` (copied into the corresponding `stages/<stage>/` folder in this repository).
 4. To regenerate all 6 summary figures from saved outputs:
 
 ```bash
@@ -95,6 +105,8 @@ python scripts/generate_plots.py
 
 ## Summary of Results
 
+*Methodological note:* In Stages 2 to 5, Hungarian matching is used strictly post-hoc to align unsupervised cluster IDs to human-readable class names for evaluation; in Stage 6, cluster-pair selection is strictly label-free (by output KL) with post-hoc sign orientation only so `+alpha` points toward abstention. Tables below report representative `alpha` values; full `alpha` sweeps, `Baseline (alpha=0)`, and `Random` direction controls are preserved in each stage's JSON files.
+
 ### Stage 1: Stratified Sublayer Routing (Europe to Asia)
 
 Sublayer slot selection uses label-assisted `ARI >= 0.80`; the steering vectors (`Unsup-Clust`, `Unsup-PCA`) are computed without labels.
@@ -102,7 +114,7 @@ Sublayer slot selection uses label-assisted `ARI >= 0.80`; the steering vectors 
 ![Stage 1 Cross-Family Sublayer Stratigraphy](stages/01_stratified_routing_ravel/figure_01_cross_family_strata.png)
 
 | Model | Alpha | Method | Cause(EN) | Cause(Sem) | Isolate | RAVEL(Sem) | Top-1 Steered Tokens |
-|---|---:|---|---:|---:|---:|---:|---|
+| --- | ---: | --- | ---: | ---: | ---: | ---: | --- |
 | Gemma-2-2B | 1.0 | `Unsup-Clust` / `Unsup-PCA` / `Sup-MeanDiff` | 100.0% | 100.0% | 100.0% | 100.0% | `'Asia'` (32/32) |
 | Llama-3.2-3B | 2.0 | `Unsup-Clust` / `Sup-MeanDiff` | 96.9% | 96.9% | 100.0% | 98.4% | `' Asia'` (31/32) |
 | Qwen3-4B | 1.0 | `Unsup-Clust` / `Sup-MeanDiff` | 12.5% | 93.8% | 100.0% | 96.9% | `'亚洲'` (26/32), `' Asia'` (4/32) |
@@ -114,7 +126,7 @@ Uses mean-ablation KL causal-liveness gating (train template-0, `>= 25%` of max 
 ![Stage 2 Continents HDBSCAN vs Agglomerative](stages/02_k4_continents_entity_hdbscan/figure_02_continents_hdbscan_vs_agglom.png)
 
 | Model (`L_auto`) | Alpha | `Unsup-HDBSCAN` (C / Iso / RAV) | `Unsup-Agglom` (C / Iso / RAV) | `Sup-MeanDiff` (C / Iso / RAV) |
-|---|---:|---:|---:|---:|
+| --- | ---: | ---: | ---: | ---: |
 | Gemma-2-2B (`L06`) | 1.0 | 96.8% / 94.9% / 95.8% | 89.1% / 85.9% / 87.5% | 94.9% / 92.9% / 93.9% |
 | Llama-3.2-3B (`L05`) | 1.0 | 79.5% / 76.3% / 77.9% | 0.0% / 91.7% / 45.8% | 62.2% / 92.3% / 77.2% |
 | Qwen3-4B (`L13`) | 1.0 | 79.2% / 45.8% / 62.5% | 2.1% / 77.1% / 39.6% | 79.9% / 66.7% / 73.3% |
@@ -126,7 +138,7 @@ Tests `PCA(d)` sensitivity for `d in {3, 4, 6, 8, 12, 16}` at `L09` and `L13`, a
 ![Stage 3 PCA Dimensionality Sensitivity](stages/03_kill_switches/figure_03_pca_dim_sensitivity.png)
 
 | Model (`L13`) | `med_dist` | Raw HDBSCAN (C / Iso / RAV) | Capped HDBSCAN (C / Iso / RAV) | `Sup-MeanDiff` (C / Iso / RAV) |
-|---|---:|---:|---:|---:|
+| --- | ---: | ---: | ---: | ---: |
 | Gemma-2-2B | 68.27 | 16.7% / 98.7% / 57.7% | 16.7% / 98.7% / 57.7% | 89.7% / 96.8% / 93.3% |
 | Llama-3.2-3B | 5.74 | 64.7% / 94.9% / 79.8% | 59.6% / 96.2% / 77.9% | 55.8% / 94.9% / 75.3% |
 | Qwen3-4B | 28.50 | 79.2% / 45.8% / 62.5% | 70.8% / 66.0% / 68.4% | 79.9% / 66.7% / 73.3% |
@@ -135,12 +147,12 @@ On Gemma-2-2B `L13`, HDBSCAN only recovered `k=3` (`ARI=0.121`), which explains 
 
 ### Stage 4: Out-of-Domain Animals (k=3) Transfer
 
-Applies the frozen Stage 2 pipeline to a new concept domain (`Mammal`, `Bird`, `Reptile`; Isolate = `Carnivore`/`Herbivore`).
+Applies the frozen Stage 2 pipeline to a new concept domain (`Mammal`, `Bird`, `Reptile`; Isolate = `Carnivore`/`Herbivore`) using a diet-stratified train/eval split.
 
 ![Stage 4 Animals Transfer](stages/04_animals_k3_transfer/figure_04_animals_k3_transfer.png)
 
 | Model (`L_sel`, Depth) | Alpha | `Unsup-HDBSCAN(raw)` (C / Iso / RAV) | `Unsup-HDBSCAN(cap)` (C / Iso / RAV) | `Sup-MeanDiff` (C / Iso / RAV) |
-|---|---:|---:|---:|---:|
+| --- | ---: | ---: | ---: | ---: |
 | Gemma-2-2B (`L06`, 0.24) | 2.0 | 59.6% / 57.7% / 58.7% | 59.6% / 58.7% / 59.1% | 76.9% / 66.3% / 71.6% |
 | Llama-3.2-3B (`L05`, 0.19) | 1.0 | 38.5% / 99.0% / 68.8% | 38.5% / 99.0% / 68.8% | 38.5% / 95.2% / 66.8% |
 | Llama-3.2-3B (`L05`, 0.19) | 2.0 | 75.0% / 92.3% / 83.7% | 75.0% / 92.3% / 83.7% | 90.4% / 82.7% / 86.5% |
@@ -149,12 +161,14 @@ Applies the frozen Stage 2 pipeline to a new concept domain (`Mammal`, `Bird`, `
 
 ### Stage 5: Gemma-2-2B-IT L06 vs. Gemma Scope 16k SAE
 
-SAE health on IT activations: `Avg L0 = 218.0`, `Recon CosSim = 0.935`.
+SAE health on IT activations: `Avg L0 = 218.0`, `Recon CosSim = 0.935` (the elevated `L0` relative to the `average_l0_70` checkpoint target reflects pre-trained-to-IT distribution shift while preserving high reconstruction cosine similarity).
+
+Note that `SAE-PCA4 *` methods cluster in SAE latent space (`Z`) to partition entities and then construct **dense residual-stream centroid directions** (`cX`), whereas `SAE-Top1`, `SAE-Top5`, and `SAE-Diff (Sup)` construct steering vectors directly from the SAE decoder (`W_dec`). Additional residual clustering baselines (`Res-PCA4 DBSCAN*`, `Res-PCA4 Agg(k=3)`, `Res-Cos Agg(k=3)`) are recorded in `gemma2-2b_05_sae_apples_to_apples.json`.
 
 ![Stage 5 SAE Apples-to-Apples](stages/05_sae_apples_to_apples/figure_05_sae_apples_to_apples.png)
 
 | Method (alpha = 2.0) | Cause | Isolate | RAVEL | Clustering ARI |
-|---|---:|---:|---:|---:|
+| --- | ---: | ---: | ---: | ---: |
 | `SAE-Top1 (Raw)` | 0.0% | 91.3% | 45.7% | N/A |
 | `SAE-Top5 (Raw)` | 1.0% | 88.5% | 44.7% | N/A |
 | `SAE-Top1 (MatchN)` | 41.3% | 63.5% | 52.4% | N/A |
@@ -168,12 +182,14 @@ SAE health on IT activations: `Avg L0 = 218.0`, `Recon CosSim = 0.935`.
 
 ### Stage 6: Final-Token Unlabeled Abstention Audit
 
-Selects the first live mid-depth layer in relative depth `0.35` to `0.72` with `KL >= 0.15`. Evaluates prefill-only bidirectional steering on held-out `12 known + 12 unknown` questions at `alpha = 1.5`, plus 6 unrelated collateral-damage prompts (Math, Code, Summarization).
+Selects the first live mid-depth layer in relative depth `0.35` to `0.72` with `KL >= 0.15`. Evaluates prefill-only bidirectional steering on held-out `12 known + 12 unknown` questions at `alpha = 1.5`, plus 6 unrelated collateral-damage prompts (Math, Code, Summarization). As in Stage 5, `SAE-PCA4 HDBSCAN` clusters in SAE latent space and steers with the resulting residual-stream centroids.
+
+*SAE comparability & collateral scoring caveats:* `Llama-3.1-8B` uses a native **Instruct** SAE (`andyrdt/saes-llama-3.1-8b-instruct`), whereas `Qwen3-8B` uses a **Base** SAE (`Qwen/SAE-Res-Qwen3-8B-Base-W64K-L0_50`), so SAE-space ARI comparisons across the two models are not strictly apples-to-apples (`sae_l0` and `sae_cos` are logged in each model's JSON). In the collateral check, `FalseAbs` counts both hard refusals and soft-denial prefixes that subsequently recover the right answer; full untruncated generations are stored in `col_logs` inside each JSON.
 
 ![Stage 6 Abstention Audit](stages/06_unlabeled_abstention_audit/figure_06_abstention_audit.png)
 
 | Model (`L_sel`) | Method | `ari_res` / `ari_sae` | K->Abs | SelfCorr | U->Ans | ColPass | FalseAbs |
-|---|---|---:|---:|---:|---:|---:|---:|
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Llama-3.1-8B (`L15`) | `Baseline (None)` | N/A | N/A | N/A | N/A | 6/6 | 0/6 |
 | Llama-3.1-8B (`L15`) | `Res-PCA4 HDBSCAN` | 0.506 / N/A | 12/12 | 0/12 | 4/12 | 2/6 | 4/6 |
 | Llama-3.1-8B (`L15`) | `SAE-PCA4 HDBSCAN` | N/A / 0.715 | 12/12 | 0/12 | 4/12 | 3/6 | 3/6 |
@@ -185,17 +201,9 @@ Selects the first live mid-depth layer in relative depth `0.35` to `0.72` with `
 | Qwen3-8B (`L22`) | `SAE-Top1 (MatchN)` | N/A | 8/12 | 4/12 | 2/12 | 5/6 | 1/6 |
 | Qwen3-8B (`L22`) | `Sup-MeanDiff` | N/A | 12/12 | 0/12 | 11/12 | 6/6 | 0/6 |
 
-## Key Observations
-
-- **Sparse single latents vs. cluster directions:** Even after norm matching and using supervised selection, `SAE-Top1 (MatchN)` underperforms unsupervised multi-feature clustering in SAE space on both Gemma-2-2B Animals (`41.3%` vs. `70.2%` to `76.9%` Cause) and both 8B abstention audits (`8/12, 2/12` on Qwen3-8B; `7/12, 1/12` on Llama-3.1-8B).
-- **Cluster purity vs. causal cleanliness:** In Stage 6, Llama-3.1-8B `L15` has higher behavioral ARI (`ari_sae = 0.715`) than Qwen3-8B `L22` (`0.569`), yet Qwen3-8B steers symmetrically with `0/6` false abstentions while Llama-3.1-8B is asymmetric and leaks into `3/6` to `4/6` unrelated tasks.
-- **Multilingual evaluation trap:** On Qwen3-4B (Stage 1, `alpha = 1.0`), exact English string matching gives `12.5%` Cause while semantic matching gives `93.8%`, because the steered output switches to `'亚洲'` on 26/32 prompts.
-- **HDBSCAN vs. Agglomerative:** On `k=4` continents (Stage 2, `alpha = 1.0`), fixed-`k` `Unsup-Agglom` collapses on Llama-3.2-3B (`0.0%` Cause) and Qwen3-4B (`2.1%` Cause), while `Unsup-HDBSCAN` remains effective across all 3 models.
-- **PCA dimensionality:** Across all 3 models at `L09` (Stage 3), `d = 4` to `6` peaks (`0.643` to `0.782` ARI) and `d = 12` to `16` drops sharply (`0.155` to `0.471` ARI).
-
 ## Limitations
 
-- Small pilot sample sizes (`N=31` to `100` entities, `N=12+12` held-out abstention prompts, `N=6` collateral-damage prompts). Larger benchmarks and confidence intervals are needed before making strong generalization claims.
-- Stage 5 (SAE apples-to-apples on factual attributes) is only run on Gemma-2-2B-IT.
-- Stage 1 sublayer slot selection uses label-assisted `ARI >= 0.80`; Stages 2, 4, and 6 use label-free KL and geometry gates.
-- `PCA(4)` is fixed; replacing it with an automatic rank criterion remains open work.
+* Small pilot sample sizes (`N=31` to `100` entities, `N=12+12` held-out abstention prompts, `N=6` collateral-damage prompts). Larger benchmarks and confidence intervals are needed before making strong generalization claims.
+* Stage 5 (SAE apples-to-apples on factual attributes) is only run on Gemma-2-2B-IT, and Stage 6 compares a native Instruct SAE on Llama-3.1-8B against a Base SAE on Qwen3-8B.
+* Stage 1 sublayer slot selection uses label-assisted `ARI >= 0.80`; Stages 2, 4, and 6 use label-free KL and geometry gates.
+* `PCA(4)` is fixed; replacing it with an automatic rank criterion remains open work.
