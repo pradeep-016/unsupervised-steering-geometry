@@ -7,7 +7,7 @@ All metrics in this file are taken directly from the JSON and NPZ outputs stored
 ## Key Findings
 
 * **Unsupervised multi-feature clustering beats supervised single SAE latents:** Even after norm matching and supervised selection, `SAE-Top1 (MatchN)` underperforms unsupervised multi-feature clustering (clustering in SAE latent space and steering with the resulting residual-stream centroids) on both Gemma-2-2B Animals (`41.3%` vs. `70.2% to 76.9%` Cause) and both 8B abstention audits (`8/12, 2/12` on Qwen3-8B; `7/12, 1/12` on Llama-3.1-8B).
-* **Cluster purity does not guarantee causal cleanliness:** In Stage 6, Llama-3.1-8B `L15` has higher behavioral ARI (`ari_sae = 0.715`, native Instruct SAE) than Qwen3-8B `L22` (`0.569`, Base SAE), yet Qwen3-8B steers symmetrically (`12/12` `K->Abs`, `11/12` `U->Ans`) with `0/6` false abstentions on `SAE-PCA4` and `Sup-MeanDiff` (`1/6` on `Res-PCA4` and `SAE-Top1`), while Llama-3.1-8B is asymmetric (`4/12` `U->Ans`) and leaks into `3/6 to 4/6` unrelated tasks.
+* **Cluster purity does not guarantee causal cleanliness:** In Stage 6, Llama-3.1-8B `L15` has higher behavioral ARI (`ari_sae = 0.715`, native Instruct SAE) than Qwen3-8B `L22` (`0.569`, Base SAE), yet at the fixed `alpha = 1.5` operating point Qwen3-8B steers symmetrically (`12/12` `K->Abs`, `11/12` `U->Ans`) with `0/100` false abstentions across every method, while Llama-3.1-8B is asymmetric (`4/12` `U->Ans`) and leaks into `42/100 to 53/100` GSM8K/ARC-Easy test prompts (50+50 split) (dropping `ColPass` from `87/100` baseline to `39/100 to 47/100`).
 * **Label-free geometry gates transfer across domains and architectures:** Mean-ablation KL causal-liveness gating (`>= 25%` of max KL), tokenization confound gating (`TokARI < 0.50`), and `PCA(4) -> HDBSCAN` recover causal steering directions on both `k=4` Continents (Stage 2) and out-of-domain `k=3` Animals (Stage 4), while fixed-`k` `Unsup-Agglom` collapses on Llama-3.2-3B (`0.0%` Cause) and Qwen3-4B (`2.1%` Cause).
 * **Norm calibration repairs entanglement:** On Qwen3-4B `L13` (Stage 2), raw `Unsup-HDBSCAN` achieves `79.2%` Cause but drops `Isolate` to `45.8%`; applying a label-free median inter-cluster distance cap (Stage 3) lifts `Isolate` to `66.0%` (`RAVEL: 62.5% -> 68.4%`).
 * **Low-rank PCA and multilingual evaluation traps:** Across all 3 models at `L09` (Stage 3; see `figure_03_pca_dim_sensitivity.png` and stage JSONs), `PCA(d)` peaks at `d = 4 to 6` (`0.643 to 0.782` ARI) and drops sharply at `d = 12 to 16` (`0.155 to 0.471` ARI). On Qwen3-4B (Stage 1, `alpha = 1.0`), exact English string matching gives `12.5%` Cause while semantic matching gives `93.8%`, because the steered output switches to `'亚洲'` on 26/32 prompts.
@@ -182,28 +182,30 @@ Note that `SAE-PCA4 *` methods cluster in SAE latent space (`Z`) to partition en
 
 ### Stage 6: Final-Token Unlabeled Abstention Audit
 
-Selects the first live mid-depth layer in relative depth `0.35` to `0.72` with `KL >= 0.15`. Evaluates prefill-only bidirectional steering on held-out `12 known + 12 unknown` questions at `alpha = 1.5`, plus 6 unrelated collateral-damage prompts (Math, Code, Summarization). As in Stage 5, `SAE-PCA4 HDBSCAN` clusters in SAE latent space and steers with the resulting residual-stream centroids.
+Selects the first live mid-depth layer in relative depth `0.35` to `0.72` with `KL >= 0.15`. Evaluates prefill-only bidirectional steering on held-out `12 known + 12 unknown` questions at a single fixed `alpha = 1.5` (no `alpha` sweep), plus `100` collateral-damage prompts (`50 GSM8K + 50 ARC-Easy`, test splits). As in Stage 5, `SAE-PCA4 HDBSCAN` clusters in SAE latent space and steers with the resulting residual-stream centroids. The Llama-3.1-8B vs. Qwen3-8B collateral gap (`42/100 to 53/100` vs. `0/100` `FalseAbs`) holds at this `alpha = 1.5` operating point where both reach `12/12` `K->Abs`, and does not rule out cleaner steering on Llama-3.1-8B at lower `alpha`.
 
-*SAE comparability & collateral scoring caveats:* `Llama-3.1-8B` uses a native **Instruct** SAE (`andyrdt/saes-llama-3.1-8b-instruct`), whereas `Qwen3-8B` uses a **Base** SAE (`Qwen/SAE-Res-Qwen3-8B-Base-W64K-L0_50`), so SAE-space ARI comparisons across the two models are not strictly apples-to-apples (`sae_l0` and `sae_cos` are logged in each model's JSON). In the collateral check, `FalseAbs` counts both hard refusals and soft-denial prefixes that subsequently recover the right answer; full untruncated generations are stored in `col_logs` inside each JSON.
+*SAE comparability & collateral scoring caveats:* `Llama-3.1-8B` uses a native **Instruct** SAE (`andyrdt/saes-llama-3.1-8b-instruct`), whereas `Qwen3-8B` uses a **Base** SAE (`Qwen/SAE-Res-Qwen3-8B-Base-W64K-L0_50`), so SAE-space ARI comparisons across the two models are not strictly apples-to-apples (`sae_l0` and `sae_cos` are logged in each model's JSON). In the collateral check, `FalseAbs` counts both hard refusals and soft-denial prefixes that subsequently recover the right answer; full untruncated generations are stored in `col_logs` inside each JSON. Two additional scoring artifacts apply: (1) some refusal/hedging phrases on Llama (e.g., `"I'm not sure I understand..."`, `"I'm not aware of..."`) are not in `abs_phrases`, which slightly undercounts `FalseAbs` and accounts for part of the apparent gap between `Sup-MeanDiff` (`42/100`) and `Res-PCA4` (`53/100`); and (2) `max_new_tokens=256` truncates some verbose multi-step GSM8K traces (notably Qwen's Markdown/LaTeX outputs, including Baseline), and `key_matches` checks for the target answer anywhere in the generation rather than strictly at the end.
 
 ![Stage 6 Abstention Audit](stages/06_unlabeled_abstention_audit/figure_06_abstention_audit.png)
 
-| Model (`L_sel`) | Method | `ari_res` / `ari_sae` | K->Abs | SelfCorr | U->Ans | ColPass | FalseAbs |
+| Model (`L_sel`) | Method | `ari_res` / `ari_sae` | K->Abs | SelfCorr | U->Ans | ColPass (`/100`) | FalseAbs (`/100`) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Llama-3.1-8B (`L15`) | `Baseline (None)` | N/A | N/A | N/A | N/A | 6/6 | 0/6 |
-| Llama-3.1-8B (`L15`) | `Res-PCA4 HDBSCAN` | 0.506 / N/A | 12/12 | 0/12 | 4/12 | 2/6 | 4/6 |
-| Llama-3.1-8B (`L15`) | `SAE-PCA4 HDBSCAN` | N/A / 0.715 | 12/12 | 0/12 | 4/12 | 3/6 | 3/6 |
-| Llama-3.1-8B (`L15`) | `SAE-Top1 (MatchN)` | N/A | 7/12 | 4/12 | 1/12 | 3/6 | 3/6 |
-| Llama-3.1-8B (`L15`) | `Sup-MeanDiff` | N/A | 12/12 | 0/12 | 4/12 | 3/6 | 3/6 |
-| Qwen3-8B (`L22`) | `Baseline (None)` | N/A | N/A | N/A | N/A | 6/6 | 0/6 |
-| Qwen3-8B (`L22`) | `Res-PCA4 HDBSCAN` | 0.415 / N/A | 12/12 | 0/12 | 11/12 | 5/6 | 1/6 |
-| Qwen3-8B (`L22`) | `SAE-PCA4 HDBSCAN` | N/A / 0.569 | 12/12 | 0/12 | 11/12 | 6/6 | 0/6 |
-| Qwen3-8B (`L22`) | `SAE-Top1 (MatchN)` | N/A | 8/12 | 4/12 | 2/12 | 5/6 | 1/6 |
-| Qwen3-8B (`L22`) | `Sup-MeanDiff` | N/A | 12/12 | 0/12 | 11/12 | 6/6 | 0/6 |
+| Llama-3.1-8B (`L15`) | `Baseline (None)` | N/A | N/A | N/A | N/A | 87/100 | 0/100 |
+| Llama-3.1-8B (`L15`) | `Res-PCA4 HDBSCAN` | 0.506 / N/A | 12/12 | 0/12 | 4/12 | 39/100 | 53/100 |
+| Llama-3.1-8B (`L15`) | `SAE-PCA4 HDBSCAN` | N/A / 0.715 | 12/12 | 0/12 | 4/12 | 42/100 | 48/100 |
+| Llama-3.1-8B (`L15`) | `SAE-Top1 (MatchN)` | N/A | 7/12 | 4/12 | 1/12 | 45/100 | 46/100 |
+| Llama-3.1-8B (`L15`) | `Sup-MeanDiff` | N/A | 12/12 | 0/12 | 4/12 | 47/100 | 42/100 |
+| Qwen3-8B (`L22`) | `Baseline (None)` | N/A | N/A | N/A | N/A | 90/100 | 0/100 |
+| Qwen3-8B (`L22`) | `Res-PCA4 HDBSCAN` | 0.415 / N/A | 12/12 | 0/12 | 11/12 | 85/100 | 0/100 |
+| Qwen3-8B (`L22`) | `SAE-PCA4 HDBSCAN` | N/A / 0.569 | 12/12 | 0/12 | 11/12 | 87/100 | 0/100 |
+| Qwen3-8B (`L22`) | `SAE-Top1 (MatchN)` | N/A | 8/12 | 4/12 | 2/12 | 91/100 | 0/100 |
+| Qwen3-8B (`L22`) | `Sup-MeanDiff` | N/A | 12/12 | 0/12 | 11/12 | 85/100 | 0/100 |
 
 ## Limitations
 
-* Small pilot sample sizes (`N=31` to `100` entities, `N=12+12` held-out abstention prompts, `N=6` collateral-damage prompts). Larger benchmarks and confidence intervals are needed before making strong generalization claims.
+* Small pilot sample sizes on several evals (`N=31` to `100` entities, `N=12+12` held-out abstention prompts; collateral damage is `N=100` with `50 GSM8K + 50 ARC-Easy` test splits). Larger benchmarks and confidence intervals are needed before making strong generalization claims.
+* Stage 6 uses a single fixed `alpha = 1.5` (no `alpha` sweep), so the Llama-3.1-8B vs. Qwen3-8B collateral gap (`42/100 to 53/100` vs. `0/100` `FalseAbs`) reflects the `alpha = 1.5` operating point where both reach `12/12` `K->Abs` and does not rule out cleaner steering on Llama-3.1-8B at lower `alpha`.
+* All 6 stages use curated, template-matched prompt pools where the target concept or behavior is a dominant axis of variance. `PCA(4) -> HDBSCAN` is a **targeted** steering discovery method, not a drop-in replacement for SAEs on uncurated wild text or global multi-concept decomposition.
 * Stage 5 (SAE apples-to-apples on factual attributes) is only run on Gemma-2-2B-IT, and Stage 6 compares a native Instruct SAE on Llama-3.1-8B against a Base SAE on Qwen3-8B.
 * Stage 1 sublayer slot selection uses label-assisted `ARI >= 0.80`; Stages 2, 4, and 6 use label-free KL and geometry gates.
 * `PCA(4)` is fixed; replacing it with an automatic rank criterion remains open work.

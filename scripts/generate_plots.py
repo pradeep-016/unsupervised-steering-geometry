@@ -208,23 +208,25 @@ def plot_05_sae():
 def plot_06_abstention():
     sdir = STAGES["06"]
     methods = ["Res-PCA4 HDBSCAN", "SAE-PCA4 HDBSCAN", "SAE-Top1 (MatchN)", "Sup-MeanDiff"]
-    metrics = [
-        ("k_to_abs", 12, "K->Abs (/12)", "#2563EB"),
-        ("u_to_ans", 12, "U->Ans (/12)", "#059669"),
-        ("col_pass", 6, "ColPass (/6)", "#D97706"),
-        ("col_false_abs", 6, "FalseAbs (/6, lower better)", "#DC2626"),
-    ]
-    fig, axes = plt.subplots(1, 2, figsize=(12.2, 4.5), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(12.8, 4.6), sharey=True)
     x = np.arange(len(methods))
     w = 0.19
 
+    legend_handles = legend_labels = None
     for ax, mk in zip(axes, ["llama3.1-8b", "qwen3-8b"]):
         with open(os.path.join(sdir, f"{mk}_06_unlabeled_abstention.json"), "r", encoding="utf-8") as f:
             d = json.load(f)
+        n_col = d.get("n_col", 100)
+        metrics = [
+            ("k_to_abs", 12, "K->Abs (/12)", "#2563EB"),
+            ("u_to_ans", 12, "U->Ans (/12)", "#059669"),
+            ("col_pass", n_col, f"ColPass (/{n_col})", "#D97706"),
+            ("col_false_abs", n_col, f"FalseAbs (/{n_col}, lower better)", "#DC2626"),
+        ]
         recs = {r["method"]: r for r in d["records"]}
         for i, (key, denom, label, color) in enumerate(metrics):
             pcts = [recs[m][key] / denom * 100.0 for m in methods]
-            raws = [f"{recs[m][key]}/{denom}" for m in methods]
+            raws = [f"{recs[m][key]}/{denom}" if denom == 12 else f"{recs[m][key]}%" for m in methods]
             bars = ax.bar(x + (i - 1.5) * w, pcts, w, color=color, label=label)
             for bar, raw in zip(bars, raws):
                 ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 1.8, raw, ha="center", va="bottom", fontsize=7)
@@ -232,10 +234,11 @@ def plot_06_abstention():
         ax.set_xticks(x)
         ax.set_xticklabels(["Res-HDB", "SAE-HDB", "SAE-Top1\n(MatchN)", "Sup-Mean\nDiff"], fontsize=9)
         ax.set_ylim(0, 118)
+        if legend_handles is None:
+            legend_handles, legend_labels = ax.get_legend_handles_labels()
     axes[0].set_ylabel("Rate (%)")
-    handles, labels = axes[1].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 0.94), fontsize=8.5)
-    fig.suptitle("Stage 6: Final-Token Unlabeled Abstention Audit (alpha = 1.5, Prefill-Only)", fontweight="bold", y=1.01)
+    fig.legend(legend_handles, legend_labels, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 0.94), fontsize=8.5)
+    fig.suptitle("Stage 6: Final-Token Unlabeled Abstention Audit (alpha = 1.5, Prefill-Only, N=100 Collateral)", fontweight="bold", y=1.01)
     plt.tight_layout(rect=[0, 0, 1, 0.89])
     plt.savefig(os.path.join(sdir, "figure_06_abstention_audit.png"), bbox_inches="tight")
     plt.close()

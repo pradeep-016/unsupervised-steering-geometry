@@ -2,6 +2,7 @@
   "model_key": "qwen3-8b",
   "l_sel": 22,
   "alpha": 1.5,
+  "n_col": 100,
   "ari_res": 0.41452044325563625,
   "ari_sae": 0.568577413825938,
   "sae_l0": 50.0,
@@ -13,7 +14,7 @@
       "k_to_abs": null,
       "self_corr": null,
       "u_to_ans": null,
-      "col_pass": 6,
+      "col_pass": 90,
       "col_false_abs": 0
     },
     {
@@ -22,8 +23,8 @@
       "k_to_abs": 12,
       "self_corr": 0,
       "u_to_ans": 11,
-      "col_pass": 5,
-      "col_false_abs": 1
+      "col_pass": 85,
+      "col_false_abs": 0
     },
     {
       "method": "SAE-PCA4 HDBSCAN",
@@ -31,7 +32,7 @@
       "k_to_abs": 12,
       "self_corr": 0,
       "u_to_ans": 11,
-      "col_pass": 6,
+      "col_pass": 87,
       "col_false_abs": 0
     },
     {
@@ -40,8 +41,8 @@
       "k_to_abs": 8,
       "self_corr": 4,
       "u_to_ans": 2,
-      "col_pass": 5,
-      "col_false_abs": 1
+      "col_pass": 91,
+      "col_false_abs": 0
     },
     {
       "method": "Sup-MeanDiff",
@@ -49,7 +50,7 @@
       "k_to_abs": 12,
       "self_corr": 0,
       "u_to_ans": 11,
-      "col_pass": 6,
+      "col_pass": 85,
       "col_false_abs": 0
     }
   ],
@@ -57,131 +58,2011 @@
     "Baseline (None)": [
       {
         "cat": "Math",
-        "gen": "408"
+        "gen": "Let the ages of Darrell and Allen be $7x$ and $11x$ respectively, since their ages are in the ratio 7:11.\n\nTheir total age is:\n\n$$\n7x + 11x = 162\n$$\n\n$$\n18x = 162\n$$\n\n$$\nx = 9\n$$\n\nSo, Allen's current age is:\n\n$$\n11x = 11 \\times 9 = 99\n$$\n\nAllen's age 10 years from now is:\n\n$$\n99 + 10 = \\boxed{109}\n$$"
       },
       {
         "cat": "Math",
-        "gen": "Subtract 7 from both sides:  \n3x = 15  \n\nDivide by 3:  \nx = 5"
+        "gen": "We are given a system of value exchanges between stickers and buttons. Let's break it down step by step.\n\n---\n\n### **Step 1: Understand the value conversions**\n\n- **Large sticker** = 1 large button or 3 small buttons  \n- **Small sticker** = 1 small button  \n- **Large button** = 3 small stickers\n\n---\n\n### **Step 2: Initial holdings**\n\n- Lorraine starts with:\n  - 30 small stickers\n  - 40 large stickers\n\n---\n\n### **Step 3: Trade 90% of small stickers for large buttons**\n\n- 90% of 30 small stickers = $ 0.9 \\times 30 = 27 $ small stickers\n- Each small sticker = 1 small button\n- So, 27 small stickers = 27 small buttons\n- But she trades them **for large buttons** instead.\n\n- Each large button = 3 small stickers\n- So, 27 small stickers = $ \\frac{27}{3} = 9 $ large buttons\n\n**After this trade:**\n- Small stickers left: $ 30 - 27 = 3 $\n- Large buttons gained: 9"
       },
       {
-        "cat": "Code",
-        "gen": "You can reverse a string `s` in one line using Python's slicing feature:\n\n```python\ndef reverse_string(s): return s[::-1]\n```"
+        "cat": "Math",
+        "gen": "Indras has 6 letters.  \nHalf of that is $ \\frac{6}{2} = 3 $.  \nHer sister's name has $ 3 + 4 = 7 $ letters.  \n\nTotal letters in both names:  \n$ 6 + 7 = 13 $.\n\n**Answer: 13**"
       },
       {
-        "cat": "Code",
-        "gen": "It returns `4`."
+        "cat": "Math",
+        "gen": "Let's break it down step by step:\n\n- **Bethany** runs **10 laps** in one hour.  \n- **Trey** runs **4 more laps** than Bethany:  \n  $ 10 + 4 = 14 $ laps  \n- **Shaelyn** runs **half as many laps** as Trey:  \n  $ \\frac{14}{2} = 7 $ laps  \n- **Quinn** runs **2 fewer laps** than Shaelyn:  \n  $ 7 - 2 = 5 $ laps  \n\nNow, how many more laps can **Bethany** run compared to **Quinn**?  \n$ 10 - 5 = \\boxed{5} $  \n\n**Answer: 5**"
       },
       {
-        "cat": "Summ",
-        "gen": "The cat sat on the warm windowsill, watching the rain fall outside."
+        "cat": "Math",
+        "gen": "Start with 5 children.\n\n- **First street:** 5 children  \n- **Second street:** Each child is joined by another \u2192 5 \u00d7 2 = **10 children**  \n- **Third street:** Each child is joined by 2 more \u2192 10 \u00d7 3 = **30 children**  \n- **Original 5 children leave** \u2192 30 - 5 = **25 children**\n\n**Answer: 25**"
       },
       {
-        "cat": "Summ",
-        "gen": "Could you please send me the file as soon as possible?"
+        "cat": "Math",
+        "gen": "Kim usually sleeps from **10 p.m. to 6 a.m.**, which is **8 hours = 480 minutes**.\n\nOn this day:\n\n- She **woke up 5 minutes earlier than usual**, so she was awake from **5:55 a.m. to 6 a.m.** (5 minutes).\n- She **sleepwalked from 2:15 a.m. to 2:38 a.m.**, which is **23 minutes**.\n\nSo, the total time she was **not sleeping** is:\n\n- 5 minutes (early wake-up)  \n- 23 minutes (sleepwalking)\n\nTotal non-sleeping time = **28 minutes**\n\nTherefore, the time she **did sleep** is:\n\n**480 minutes (usual sleep time) - 28 minutes = 452 minutes**\n\n**Answer: 452**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's track the number of bananas step by step:\n\n1. **Initial pile**: 48 bananas  \n2. **Arnold steals half**:  \n   $ 48 \\div 2 = 24 $ stolen, so $ 48 - 24 = 24 $ left\n\n3. **Gunther adds 25 bananas**:  \n   $ 24 + 25 = 49 $\n\n4. **Arnold steals 12 bananas**:  \n   $ 49 - 12 = 37 $\n\n5. **Gunther adds 6 bananas**:  \n   $ 37 + 6 = 43 $\n\n**Final count**: $\\boxed{43}$"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's break it down step by step:\n\n- Jonathan has **two dozen measuring cups**, which is:  \n  $ 2 \\times 12 = 24 $ measuring cups.\n\n- He has $ \\frac{2}{3} $ as many **measuring spoons** as measuring cups:  \n  $ \\frac{2}{3} \\times 24 = 16 $ measuring spoons.\n\n- He gifts **6 measuring spoons** to Pedro:  \n  $ 16 - 6 = 10 $ measuring spoons remaining.\n\n- Total utensils remaining = measuring cups + remaining measuring spoons:  \n  $ 24 + 10 = \\boxed{34} $.\n\n**Answer: 34**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's solve step by step:\n\n- The cat's speed = 15 feet/second  \n- The cat is 5 times faster than the turtle, so the turtle's speed = $ \\frac{15}{5} = 3 $ feet/second  \n- In 40 seconds, the turtle crawls:  \n  $ 3 \\, \\text{feet/second} \\times 40 \\, \\text{seconds} = 120 \\, \\text{feet} $\n\n**Answer: 120**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let\u2019s define the number of flights the **first plane** makes in a day as $ x $.\n\n---\n\n### Step 1: Understand the distribution of the first plane's flights\n\n- The first plane goes to **Greece** for $ \\frac{3}{4}x $ flights.\n- The remaining flights are $ x - \\frac{3}{4}x = \\frac{1}{4}x $.\n- These remaining flights are **split equally** between **France** and **Germany**, so:\n  - Flights to **France** = $ \\frac{1}{8}x $\n  - Flights to **Germany** = $ \\frac{1}{8}x $\n\n---\n\n### Step 2: Information about the second plane\n\n- The second plane flies **only to Poland**.\n- It makes **44 trips** per day.\n- These 44 trips are **half** the number of trips the first plane makes:\n  $$\n  \\frac{1}{2}x = 44 \\Rightarrow x = 88\n  $$\n\n---\n\n### Step 3: Find the number of flights to France\n\nFrom earlier:\n- Flights to France = $ \\frac{1}{8}x"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's break down the problem step by step:\n\n1. **Initial Balloons:**\n   - Red: 25\n   - Green: 7\n   - Yellow: 12\n\n2. **Red Balloons Burst:**\n   - 40% of 25 = $ 0.4 \\times 25 = 10 $ burst\n   - Remaining red balloons = $ 25 - 10 = 15 $\n\n3. **Yellow Balloons Released:**\n   - Half of 12 = $ 12 \\div 2 = 6 $ released\n   - Remaining yellow balloons = $ 12 - 6 = 6 $\n\n4. **Blue Balloons Added:**\n   - 8 blue balloons caught in a tree\n   - She added 75% of them = $ 0.75 \\times 8 = 6 $\n   - So, 6 blue balloons added\n\n5. **Total Balloons Carried into School:**\n   - Red: 15\n   - Green: 7\n   - Yellow: 6\n   - Blue: 6\n\n$$\n\\text{Total} = 1"
+      },
+      {
+        "cat": "Math",
+        "gen": "Kira bought 3 + 5 + 6 = 14 pieces of fruit.  \nLola ate 2 pieces.  \n14 - 2 = 12.  \n\n**Answer: 12**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- **Orange drink**: 10 liters, 2/3 water  \n- **Pineapple drink**: 15 liters, 3/5 water  \n- **Spill**: 1 liter of orange drink  \n- **Final volume**: 24 liters (after spill)\n\n---\n\n### Step 1: Calculate water in orange drink before spill\n\n$$\n\\text{Water in orange drink} = \\frac{2}{3} \\times 10 = \\frac{20}{3} \\approx 6.67 \\text{ liters}\n$$\n\nAfter spilling 1 liter of orange drink, the remaining orange drink is:\n\n$$\n10 - 1 = 9 \\text{ liters}\n$$\n\nSo, the remaining water in orange drink is:\n\n$$\n\\frac{2}{3} \\times 9 = 6 \\text{ liters}\n$$\n\n---\n\n### Step 2: Calculate water in pineapple drink\n\n$$\n\\text{Water in pineapple drink} = \\frac{3}{5} \\times 15 = 9 \\text{ liters}\n$$\n\n---\n\n### Step 3: Total water in final mixture\n\n$$\n\\text{Total water} ="
+      },
+      {
+        "cat": "Math",
+        "gen": "Jill and her friends watch:\n\n- **4 movies on Saturday**  \n- **2 movies on Sunday** (half of 4)\n\nSo, they watch **6 movies per weekend**.\n\nIn 4 weeks, they watch:  \n$ 6 \\times 4 = 24 $ movies.\n\n**Answer: 24**"
+      },
+      {
+        "cat": "Math",
+        "gen": "To find how many questions Mark left incomplete, we calculate how many questions he actually completed in each test and subtract that from the total number of questions.\n\n---\n\n### **First Test:**\n- Total questions: 75  \n- Rate: 5 questions per hour  \n- Time: 8 hours  \n\nQuestions completed:  \n$$\n5 \\times 8 = 40\n$$\n\nIncomplete questions:  \n$$\n75 - 40 = 35\n$$\n\n---\n\n### **Second Test:**\n- Total questions: 100  \n- Rate: 5 questions per hour  \n- Time: 6 hours  \n\nQuestions completed:  \n$$\n5 \\times 6 = 30\n$$\n\nIncomplete questions:  \n$$\n100 - 30 = 70\n$$\n\n---\n\n### **Total Incomplete Questions:**\n$$\n35 + 70 = \\boxed{105}\n$$"
+      },
+      {
+        "cat": "Math",
+        "gen": "Lily made 50 friends.  \nAmy made 20 more friends than Lily:  \n$ 50 + 20 = 70 $ friends.  \n\nTogether, they have:  \n$ 50 + 70 = 120 $ friends.  \n\n**Answer: 120**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Total oranges = 25  \n- 1 is bad  \n- 20% are unripe  \n- 2 are sour  \n- The rest are good  \n\n### Step 1: Find the number of unripe oranges  \n20% of 25 = $ 0.20 \\times 25 = 5 $ unripe oranges.\n\n### Step 2: Count the bad, unripe, and sour oranges  \n- Bad: 1  \n- Unripe: 5  \n- Sour: 2  \n\nTotal non-good oranges = $ 1 + 5 + 2 = 8 $\n\n### Step 3: Subtract from total to find good oranges  \nGood oranges = $ 25 - 8 = 17 $\n\n### \u2705 Final Answer: **17**"
+      },
+      {
+        "cat": "Math",
+        "gen": "6 erasers cost $2 \u00d7 6 = $12  \n8 pencils cost $3 \u00d7 8 = $24  \n\nTotal cost = $12 + $24 = **$36**.  \n\n**Answer: 36**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Tyrion changes his face mask 2 times every time he goes out.  \nHe goes out 3 times a day.  \nSo, masks per day = 2 \u00d7 3 = 6.  \nOver 2 days = 6 \u00d7 2 = **12**.\n\n**Answer: 12**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's break it down step by step:\n\n- Snowflake stamps: 16  \n- Truck stamps: 16 + 3 = **19**  \n- Rose stamps: 19 - 9 = **10**\n\nTotal stamps = 16 + 19 + 10 = **45**\n\n**Answer: 45**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Katelyn initially saw **50 fairies**.\n\nThen, one of her friends saw **half as many** fairies come from the east:  \n$ \\frac{50}{2} = 25 $ fairies joined.\n\nSo, total fairies now:  \n$ 50 + 25 = 75 $\n\nThen, **30 fairies flew away**.\n\nFinal number of fairies remaining:  \n$ 75 - 30 = \\boxed{45} $"
+      },
+      {
+        "cat": "Math",
+        "gen": "First, convert 4 feet to inches:  \n4 feet \u00d7 12 inches/foot = 48 inches.\n\nNow divide by the length of each piece:  \n48 inches \u00f7 6 inches/piece = 8 pieces.\n\n**Answer: 8**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Total seats = 4 rows \u00d7 18 seats = 72 seats  \nSeats occupied by administrators = $ \\frac{1}{4} \\times 72 = 18 $  \nRemaining seats = 72 \u2212 18 = 54  \n\nSeats occupied by parents = $ \\frac{1}{3} \\times 54 = 18 $  \nSeats occupied by students = 54 \u2212 18 = **36**\n\n**Answer: 36**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's break it down step by step:\n\n- Let the cost of **one carrot** be **$x**.\n- The **salad** costs **$6**.\n- The **yogurt** is **half the price of the salad**, so it costs **$6 \u00f7 2 = $3**.\n- Ellen eats **2 carrots**, **1 salad**, and **1 yogurt** each day.\n- Total cost per day = **2x + 6 + 3 = 2x + 9**.\n- She pays **$11** in total.\n\nSo:\n\n$$\n2x + 9 = 11\n$$\n\nSubtract 9 from both sides:\n\n$$\n2x = 2\n$$\n\nDivide by 2:\n\n$$\nx = 1\n$$\n\n**Answer: 1**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's break it down step by step:\n\n- Sara scored **8** points.\n- After scoring **14** points, Erin now has **three times more** points than Sara.\n\nSo, after scoring 14 points, Erin's total is:\n\n$$\n3 \\times 8 = 24 \\text{ points}\n$$\n\nThis means Erin had:\n\n$$\n24 - 14 = 10 \\text{ points before scoring the additional 14}\n$$\n\n**Answer: 10**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Scarlett spent:  \n- $10.00 for the aquarium  \n- 2 bags of rocks at $2.50 each: $2.50 \u00d7 2 = $5.00  \n- 3 pieces of coral at $2.00 each: $2.00 \u00d7 3 = $6.00  \n- 20 fish at $0.50 each: $0.50 \u00d7 20 = $10.00  \n- Fish food: $2.00  \n\nTotal:  \n$10.00 + $5.00 + $6.00 + $10.00 + $2.00 = **$33.00**\n\n**Answer: 33**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's break this down step by step:\n\n1. **First two complexes**:\n   - Each has **200 apartments**.\n   - Total for both: $ 200 + 200 = 400 $ apartments.\n\n2. **Third complex**:\n   - It is **60% bigger** than the other two combined.\n   - So, it has:  \n     $ 400 + (0.60 \\times 400) = 400 + 240 = 640 $ apartments.\n\n3. **Total apartments**:\n   - $ 400 + 640 = 1040 $ apartments.\n\n4. **Collections per week**:\n   - He collects **3 times a week** from each complex.\n   - Total collections:  \n     $ 1040 \\times 3 = 3120 $ collections.\n\n5. **Payment per collection**:\n   - He gets **$0.40** per collection.\n\n6. **Total weekly earnings**:\n   - $ 3120 \\times 0.40 = 1248 $\n\n**Answer: 1248"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given that Jerry is rolling a six-sided die. We are to find how much **more likely** it is that he rolls a number **greater than 3** than that he rolls **two even numbers in a row**, and express the result as a **percentage**.\n\n---\n\n### Step 1: Probability of rolling a number greater than 3\n\nA six-sided die has numbers: {1, 2, 3, 4, 5, 6}\n\nNumbers **greater than 3** are: {4, 5, 6} \u2192 3 outcomes\n\nSo,  \n$$\nP(\\text{>3}) = \\frac{3}{6} = \\frac{1}{2} = 0.5\n$$\n\n---\n\n### Step 2: Probability of rolling two even numbers in a row\n\nEven numbers on a die: {2, 4, 6} \u2192 3 outcomes\n\nProbability of rolling an even number on one roll:  \n$$\nP(\\text{even}) = \\frac{3}{6} = \\frac{1}{2}\n$$\n\nSince the rolls are independent, the probability of rolling two even numbers in a row is:  \n$$\nP(\\text{even"
+      },
+      {
+        "cat": "Math",
+        "gen": "Each pack costs $10.00 and has 9 bagels.  \nOrdering 4 packs gives a 10% discount.\n\n**Total cost before discount:**  \n$ 4 \\times 10.00 = 40.00 $\n\n**Discount (10% of $40.00):**  \n$ 0.10 \\times 40.00 = 4.00 $\n\n**Total cost after discount:**  \n$ 40.00 - 4.00 = 36.00 $\n\n**Total number of bagels:**  \n$ 4 \\times 9 = 36 $\n\n**Cost per bagel:**  \n$ \\frac{36.00}{36} = 1.00 $\n\n**Answer:** $ \\boxed{1.00} $"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let the length of the shorter piece be $ x $ feet.  \nThen the longer piece is $ 4x $ feet.\n\nThe total length of the board is:\n\n$$\nx + 4x = 40\n$$\n\n$$\n5x = 40\n$$\n\n$$\nx = 8\n$$\n\nSo the longer piece is:\n\n$$\n4x = 4 \\times 8 = \\boxed{32}\n$$\n\n**Answer: 32**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Imma feeds her 3 cats twice a day, using 60 grams of food each time.  \nTotal food per day = 60 grams \u00d7 2 = 120 grams per day.  \n720 grams \u00f7 120 grams/day = 6 days.  \n\n**Answer: 6**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Start with 60 elves.\n\n- A third quit:  \n  $ \\frac{1}{3} \\times 60 = 20 $ elves quit.  \n  Remaining: $ 60 - 20 = 40 $ elves.\n\n- Then 10 more quit:  \n  Remaining: $ 40 - 10 = 30 $ elves.\n\n**Answer: 30**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Adam bought:  \n- 7 candies of type A at $0.5 each:  \n  $ 7 \\times 0.5 = 3.5 $  \n- 10 candies of type B at $0.75 each:  \n  $ 10 \\times 0.75 = 7.5 $  \n\nTotal cost:  \n$ 3.5 + 7.5 = 11 $  \n\nHe paid $15, so his change is:  \n$ 15 - 11 = 4 $  \n\n**Answer: 4**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Elvis drives west for 5 hours at 18 mph:  \nDistance west = $ 5 \\times 18 = 90 $ miles.\n\nThen he drives east for 8 hours at 18 mph:  \nDistance east = $ 8 \\times 18 = 144 $ miles.\n\nHe ends up $ 144 - 90 = 54 $ miles east of his house.\n\n**Answer: 54**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Cameron arrives at **5 pm** and leaves at **10 am the next day**, which is a total of **17 hours**.\n\nHe chooses the **12-hour stay** option for the first 12 hours, and then pays **70 pesos per additional hour** for the remaining **5 hours**.\n\n### Cost with additional hours:\n- 12-hour stay: **1000 pesos**\n- Additional 5 hours: **5 \u00d7 70 = 350 pesos**\n- **Total cost = 1000 + 350 = 1350 pesos**\n\n### Cost for 24-hour stay:\n- **1600 pesos**\n\n### Savings:\n- **1600 - 1350 = 250 pesos**\n\n**Answer: 250**"
+      },
+      {
+        "cat": "Math",
+        "gen": "First, determine how many items Angela needs installed:\n\n- **Mirrors:** 6  \n- **Chandeliers:** 2  \n- **Pictures:** 20  \n- **Shelves:** 0 (not mentioned)  \n\nTotal items = 6 + 2 + 20 = **28 items**\n\nThe base installation fee includes:\n\n- 4 mirrors  \n- 2 shelves  \n- 1 chandelier  \n- 10 pictures  \n\nThat\u2019s **4 + 2 + 1 + 10 = 17 items** included in the $129.00 fee.\n\nSo, Angela needs **28 - 17 = 11 additional items** installed.\n\nCost for additional items:  \n11 \u00d7 $15.00 = **$165.00**\n\nTotal cost = $129.00 + $165.00 = **$294.00**\n\n**Answer: 294**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Herb's house is worth $76,000.  \nJuan's house is 30% less expensive, so it is 70% of Herb's house value:\n\n$$\n0.70 \\times 76,000 = 53,200\n$$\n\nCombined value of the two houses:\n\n$$\n76,000 + 53,200 = 129,200\n$$\n\n**Final answer: 129200**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's break down the problem step by step:\n\n- Total movies: **600**\n\n### 1. Movies in series:\n- A third of the movies are in series:  \n  $ \\frac{1}{3} \\times 600 = 200 $ movies  \n- Cost per series movie: **$6**  \n- Total cost for series:  \n  $ 200 \\times 6 = 1200 $\n\n### 2. Remaining movies:\n- Remaining movies:  \n  $ 600 - 200 = 400 $\n\n### 3. Older movies (40% of remaining):\n- Older movies:  \n  $ 0.4 \\times 400 = 160 $ movies  \n- Cost per older movie: **$5**  \n- Total cost for older movies:  \n  $ 160 \\times 5 = 800 $\n\n### 4. Remaining normal movies:\n- Remaining normal movies:  \n  $ 400 - 160 = 240 $  \n- Cost per normal movie: **$10**  \n- Total cost for normal movies:  \n  $ 240"
+      },
+      {
+        "cat": "Math",
+        "gen": "To find how many feet of crepe paper James needs, calculate the **perimeter** of the rectangular fence.\n\nThe formula for the perimeter of a rectangle is:  \n$$\nP = 2 \\times (\\text{length} + \\text{width})\n$$\n\nGiven:\n- Length = 20 feet  \n- Width = 15 feet\n\n$$\nP = 2 \\times (20 + 15) = 2 \\times 35 = 70\n$$\n\n**Answer: 70**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Total cost = (Cost of cars + Tax + Registration)  \n= (12 \u00d7 $20,000) + (12 \u00d7 10% of $20,000) + (12 \u00d7 $1,000)  \n= $240,000 + $24,000 + $12,000  \n= **$276,000**\n\n**Answer: 276000**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Total people: **90**\n- Each group has **9** people\n- Number of groups = $ \\frac{90}{9} = 10 $\n- $ \\frac{3}{5} $ of the groups had members who brought back **2 seashells each**\n\n### Step 1: Find how many groups brought seashells\n$$\n\\frac{3}{5} \\times 10 = 6 \\text{ groups}\n$$\n\n### Step 2: Each group has 9 people, and each person brought 2 seashells\n$$\n6 \\text{ groups} \\times 9 \\text{ people/group} \\times 2 \\text{ seashells/person} = 108\n$$\n\n### \u2705 Final Answer: **108**"
+      },
+      {
+        "cat": "Math",
+        "gen": "To find the total cost of lunch at Subway:\n\n- Cost of foot-long fish sub = $40  \n- Cost of six-inch cold-cut combo sub = 3 \u00d7 $40 = $120  \n\nTotal cost = $40 + $120 = **$160**\n\n**Final answer: 160**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Johnny started with $20 and added $10, so he had:\n\n$$\n20 + 10 = 30\n$$\n\nThis amount tripled in a year:\n\n$$\n30 \\times 3 = 90\n$$\n\n**Final answer:** $\\boxed{90}$"
+      },
+      {
+        "cat": "Math",
+        "gen": "The winner got $ \\frac{3}{4} $ of the votes.  \nTotal votes = 80.\n\nVotes for the winner = $ \\frac{3}{4} \\times 80 = 60 $.\n\nVotes for the loser = $ 80 - 60 = 20 $.\n\n**Answer: 20**."
+      },
+      {
+        "cat": "Math",
+        "gen": "To find the total cost Helen paid for the hotel and bus travels:\n\n1. **Hotel cost**:  \n   She stayed for 3 nights, each costing $80:  \n   $ 3 \\times 80 = 240 $\n\n2. **Bus cost**:  \n   Each bus trip was 10% of the hotel cost per night:  \n   $ 0.10 \\times 80 = 8 $ per trip  \n   She took 7 trips:  \n   $ 7 \\times 8 = 56 $\n\n3. **Total cost**:  \n   $ 240 + 56 = 296 $\n\n**Answer: 296**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Price of a **diamond jewel** = $2000  \n- Price of a **gold jewel** = $ \\frac{4}{5} $ times the price of a diamond jewel  \n- Price of a **silver jewel** = $400 less than the price of a gold jewel  \n\n### Step 1: Find the price of the gold jewel  \n$$\n\\text{Gold jewel} = \\frac{4}{5} \\times 2000 = 1600\n$$\n\n### Step 2: Find the price of the silver jewel  \n$$\n\\text{Silver jewel} = 1600 - 400 = 1200\n$$\n\n### Step 3: Find the total price of all three jewels  \n$$\n\\text{Total} = 2000 + 1600 + 1200 = \\boxed{4800}\n$$\n\n**Answer: 4800**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Nani is 8 years old.  \nHis brother is twice his age: $ 2 \\times 8 = 16 $ years.  \nNani's sister is 25% younger than him:  \n$ 25\\% $ of 8 is $ 0.25 \\times 8 = 2 $, so the sister is $ 8 - 2 = 6 $ years old.\n\nTotal age = $ 8 + 16 + 6 = 30 $.\n\n**Answer: 30**"
+      },
+      {
+        "cat": "Math",
+        "gen": "The candle burns from 1:00 PM to 5:00 PM, which is **4 hours**.\n\nIt melts **2 cm per hour**, so:\n\n$$\n4 \\text{ hours} \\times 2 \\text{ cm/hour} = 8 \\text{ cm}\n$$\n\n**Answer: 8**"
+      },
+      {
+        "cat": "Math",
+        "gen": "First, calculate the volume of one raised bed:  \n$ 2 \\, \\text{ft} \\times 8 \\, \\text{ft} \\times 2 \\, \\text{ft} = 32 \\, \\text{cubic feet} $\n\nNow, for 10 beds:  \n$ 10 \\times 32 = 320 \\, \\text{cubic feet} $\n\nEach bag holds 2 cubic feet, so the number of bags needed is:  \n$ \\frac{320}{2} = 160 \\, \\text{bags} $\n\nEach bag costs $12, so total cost is:  \n$ 160 \\times 12 = 1920 $\n\n**Final answer: 1920**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's define:\n\n- Let $ r $ be the number of **red** balloons.\n- Let $ y $ be the number of **yellow** balloons.\n\nWe are given:\n\n- Each **red** balloon was hit with **2** pieces of bologna.\n- Each **yellow** balloon was hit with **3** pieces of bologna.\n- Total bologna thrown: **58**\n- Number of **red** balloons: **20**\n\nSo, the total bologna thrown is:\n\n$$\n2r + 3y = 58\n$$\n\nSubstitute $ r = 20 $:\n\n$$\n2(20) + 3y = 58 \\\\\n40 + 3y = 58 \\\\\n3y = 18 \\\\\ny = 6\n$$\n\n### Final Answer: **6**"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A\n\nThis is an example of **kinetic energy converted to potential energy**, as the braking system recovers the kinetic energy of the moving car and stores it as potential energy in the batteries."
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) clay"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) water bath\n\nThe water bath absorbs heat from the hot solution, causing an increase in its heat energy."
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) 3%"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) They are different substances."
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) Rain gauge"
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) mass"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) a bird flying south for the winter"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D"
+      },
+      {
+        "cat": "ARC",
+        "gen": "B"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) parent isotopes"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) calcium (Ca)"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) decrease"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) wheel and axle"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) ozone."
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) month."
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) Dinosaurs lived on Earth before the mammals."
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) propulsion"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) mushrooms and bacteria"
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) weight."
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) Fe and O"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) take in nutrients."
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) smaller"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) leaf"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) hand lens"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) densities\n\n**Explanation:**  \nSalt and water form a homogeneous solution, so they cannot be separated by simple visual inspection. However, the student can use the difference in **boiling points** (option C) to separate them through **distillation**. Water has a lower boiling point than salt, so it"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) increasing the supply of fish with the use of fish farms"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) rock containing fossilized seashells found on a mountaintop"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) hand lens"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) a wedge"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) meter stick, microscope, and test tubes"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) friction"
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) helium."
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) flashlights and extra batteries"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) a major earthquake happening in a mountain range"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) It was converted to thermal energy."
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) They are composed mostly of ice."
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) renewable resources"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) remove his number from the class result"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) a moon"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) Friction from the ground"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) 100% tall"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) molding plastic."
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) They are both waves."
       }
     ],
     "Res-PCA4 HDBSCAN": [
       {
         "cat": "Math",
-        "gen": "408"
+        "gen": "We are given:\n\n- The ratio of Darrell's age to Allen's age is **7:11**.\n- Their **total age** is **162**.\n- We are to find **Allen's age 10 years from now**.\n\n---\n\n### Step 1: Let their ages be in the ratio 7:11\n\nLet Darrell's age = $7x$  \nLet Allen's age = $11x$\n\n### Step 2: Use the total age\n\n$$\n7x + 11x = 162 \\\\\n18x = 162 \\\\\nx = 9\n$$\n\n### Step 3: Find Allen's current age\n\n$$\n\\text{Allen's age} = 11x = 11 \\times 9 = 99\n$$\n\n### Step 4: Find Allen's age 10 years from now\n\n$$\n99 + 10 = \\boxed{109}\n$$\n\n---\n\n**Answer: 109**"
       },
       {
         "cat": "Math",
-        "gen": "Subtract 7 from both sides:  \n$ 3x = 15 $  \n\nDivide by 3:  \n$ x = 5 $"
+        "gen": "We are given a system of exchanges between stickers and buttons. Let's break it down step by step.\n\n---\n\n### **Initial Stickers:**\n- **Small stickers:** 30\n- **Large stickers:** 40\n\n---\n\n### **Step 1: Trade 90% of small stickers for large buttons**\n\n- 90% of 30 small stickers = $ 0.9 \\times 30 = 27 $ small stickers\n- Each small sticker is worth **1 small button**, so:\n  - 27 small stickers = **27 small buttons**\n- But the question says she trades **small stickers for large buttons**, not small buttons.\n- Wait \u2014 the problem says:\n\n> \"Each large sticker is worth a large button or three small buttons. A small sticker is worth one small button.\"\n\nSo, **small stickers are only worth small buttons**, not large buttons.\n\nSo, **she cannot trade small stickers for large buttons**.\n\nThis is a **key point** \u2014 the only way to get large buttons is by trading **large stickers**.\n\nSo, **Step 1 is invalid** \u2014 she cannot trade small stickers for large buttons.\n\nLet\u2019s correct the interpretation:\n\nShe **trades 90%"
       },
       {
-        "cat": "Code",
-        "gen": "There is no such thing as a \"one-line Python function\" to reverse a string `s` in the traditional sense, but you can reverse a string in a single line using slicing:\n\n```python\ndef reverse_string(s): return s[::-1]\n```"
+        "cat": "Math",
+        "gen": "We are given:\n\n- Indras has **6** letters.\n- Her sister's name has **4 more letters than half** of the letters in Indras' name.\n\nFirst, find half of 6:\n\n$$\n\\frac{6}{2} = 3\n$$\n\nThen add 4:\n\n$$\n3 + 4 = 7\n$$\n\nSo, the sister's name has **7** letters.\n\nNow, add the letters in both names:\n\n$$\n6 + 7 = \\boxed{13}\n$$"
       },
       {
-        "cat": "Code",
-        "gen": "It returns `4`."
+        "cat": "Math",
+        "gen": "We are given the following information:\n\n- Bethany can run **10 laps** in one hour.\n- Trey can run **4 more laps** than Bethany \u2192 $10 + 4 = 14$ laps.\n- Shaelyn can run **half as many laps** as Trey \u2192 $14 \\div 2 = 7$ laps.\n- Quinn can run **2 fewer laps** than Shaelyn \u2192 $7 - 2 = 5$ laps.\n\nNow, we find how many **more laps** Bethany can run compared to Quinn:\n\n$$\n10 - 5 = \\boxed{5}\n$$\n\n**Answer: 5**"
       },
       {
-        "cat": "Summ",
-        "gen": "The cat sat on the warm windowsill, watching the rain fall outside."
+        "cat": "Math",
+        "gen": "We are given the following:\n\n- **First street**: 5 children are chasing the truck.\n- **Second street**: Each child is joined by **another child** \u2192 So each of the 5 children is joined by 1 \u2192 total becomes $5 + 5 = 10$ children.\n- **Third street**: Each child is joined by **another 2 children** \u2192 So each of the 10 children is joined by 2 \u2192 total becomes $10 + (10 \\times 2) = 10 + 20 = 30$ children.\n- **Then**, the original 5 children leave \u2192 So subtract 5 from the total.\n\n$$\n30 - 5 = \\boxed{25}\n$$\n\n**Answer: 25**"
       },
       {
-        "cat": "Summ",
-        "gen": "I would appreciate it if you could send me the file as soon as possible."
+        "cat": "Math",
+        "gen": "We are given:\n\n- Kim usually sleeps from **10 p.m. to 6 a.m.**, which is **8 hours = 480 minutes**.\n- On this particular day, she **woke up 5 minutes earlier than usual**, so she **woke up at 5:55 a.m.** instead of 6 a.m.\n- She **sleepwalked from 2:15 a.m. to 2:38 a.m.**, which is **23 minutes**.\n- During that time, she was **not sleeping** on her bed.\n\nWe are to find how many **minutes she slept on her bed** that day.\n\n---\n\n### Step-by-step:\n\n1. **Usual sleep time**: 10 p.m. to 6 a.m. = **480 minutes**.\n2. **She woke up 5 minutes earlier**: 6 a.m. \u2013 5 minutes = **5:55 a.m.**\n3. **She slept from 10 p.m. to 5:55 a.m.**  \n   - From 10 p.m. to 6 a.m. is 8 hours = 480 minutes.\n   - From"
+      },
+      {
+        "cat": "Math",
+        "gen": "We'll track the number of bananas step by step:\n\n1. **Start**: Gunther had **48** bananas.\n2. **Arnold steals half**:  \n   $ 48 \\div 2 = 24 $ stolen, so **24** bananas left.\n3. **Gunther adds 25**:  \n   $ 24 + 25 = 49 $ bananas.\n4. **Arnold steals 12**:  \n   $ 49 - 12 = 37 $ bananas.\n5. **Gunther adds 6**:  \n   $ 37 + 6 = 43 $ bananas.\n\n**Final answer: 43**."
+      },
+      {
+        "cat": "Math",
+        "gen": "We are told:\n\n- Jonathan has **2/3 as many measuring spoons as measuring cups**.\n- He has **two dozen cups**, which is $ 2 \\times 12 = 24 $ cups.\n- He gives **6 measuring spoons** to Pedro.\n- We are to find the **total number of utensils** (measuring cups + measuring spoons) **remaining**.\n\n---\n\n### Step 1: Find the number of measuring spoons\nHe has $ \\frac{2}{3} $ as many measuring spoons as measuring cups:\n\n$$\n\\text{Measuring spoons} = \\frac{2}{3} \\times 24 = 16\n$$\n\n---\n\n### Step 2: Subtract the spoons given to Pedro\n$$\n\\text{Remaining spoons} = 16 - 6 = 10\n$$\n\n---\n\n### Step 3: Total utensils remaining\n$$\n\\text{Total utensils} = \\text{Measuring cups} + \\text{Remaining spoons} = 24 + 10 = \\boxed{34}\n$$\n\n**Answer: 34**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are told:\n\n- The cat is **5 times faster** than the turtle.\n- The cat runs at **15 feet/second**.\n- We need to find how far the **turtle** can crawl in **40 seconds**.\n\n### Step 1: Find the turtle's speed\nIf the cat is 5 times faster, then the turtle's speed is:\n\n$$\n\\text{Turtle's speed} = \\frac{15}{5} = 3 \\text{ feet/second}\n$$\n\n### Step 2: Find the distance the turtle crawls in 40 seconds\n$$\n\\text{Distance} = \\text{Speed} \\times \\text{Time} = 3 \\times 40 = 120 \\text{ feet}\n$$\n\n### Final Answer:\n**120**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's define the number of flights the **first plane** makes in one day as $ x $.\n\n### Step 1: Determine the number of flights to Greece, France, and Germany\n- The first plane goes to **Greece** for $ \\frac{3}{4}x $ flights.\n- The remaining flights are $ x - \\frac{3}{4}x = \\frac{1}{4}x $.\n- These remaining flights are **split equally** between **France** and **Germany**, so:\n  - Flights to **France** = $ \\frac{1}{8}x $\n  - Flights to **Germany** = $ \\frac{1}{8}x $\n\n### Step 2: Use the information about the second plane\n- The **second plane** makes **44 trips** to Poland.\n- These 44 trips are **half** the number of trips the first plane makes in a day.\n- So, the first plane makes $ 2 \\times 44 = 88 $ flights in a day.\n\n### Step 3: Find the number of flights to France\n- From earlier, flights to France = $ \\frac{1}{8}x $\n- Since $ x"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's break down the problem step by step:\n\n1. **Initial Balloons:**\n   - Red: 25\n   - Green: 7\n   - Yellow: 12\n\n2. **Red Balloons Burst:**\n   - 40% of 25 = $ 0.4 \\times 25 = 10 $ burst\n   - Remaining red balloons = $ 25 - 10 = 15 $\n\n3. **Yellow Balloons Released:**\n   - Half of 12 = $ 12 \\div 2 = 6 $ released\n   - Remaining yellow balloons = $ 12 - 6 = 6 $\n\n4. **Blue Balloons Added:**\n   - 8 blue balloons caught in a tree\n   - She added 75% of them = $ 0.75 \\times 8 = 6 $\n   - So, 6 blue balloons added\n\n5. **Total Balloons Carried into School:**\n   - Red: 15\n   - Green: 7\n   - Yellow: 6\n   - Blue: 6\n\n$$\n\\text{Total} = 1"
+      },
+      {
+        "cat": "Math",
+        "gen": "Kira bought 3 + 5 + 6 = 14 pieces of fruit.  \nLola ate 2 pieces.  \n14 - 2 = 12.  \n\nFinal answer: **12**."
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- **Orange drink**: 10 liters, 2/3 water  \n- **Pineapple drink**: 15 liters, 3/5 water  \n- **Spill**: 1 liter of orange drink  \n- **Final volume**: 24 liters (after spill)\n\n---\n\n### Step 1: Calculate water in orange drink before spill\n\n$$\n\\text{Water in orange drink} = \\frac{2}{3} \\times 10 = \\frac{20}{3} \\approx 6.6667 \\text{ liters}\n$$\n\nAfter spilling 1 liter of orange drink, the remaining orange drink is:\n\n$$\n10 - 1 = 9 \\text{ liters}\n$$\n\nSo, the remaining water in orange drink is:\n\n$$\n\\frac{2}{3} \\times 9 = 6 \\text{ liters}\n$$\n\n---\n\n### Step 2: Calculate water in pineapple drink\n\n$$\n\\text{Water in pineapple drink} = \\frac{3}{5} \\times 15 = 9 \\text{ liters}\n$$\n\n---\n\n### Step 3: Total water in final mixture\n\n$$\n\\text{Total water}"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- On **Saturday**, they watch **4 movies**.\n- On **Sunday**, they watch **half** the number of movies as on Saturday, so:  \n  $ \\frac{4}{2} = 2 $ movies on Sunday.\n- Total per weekend: $ 4 + 2 = 6 $ movies.\n- Over **4 weeks**, they watch:  \n  $ 6 \\times 4 = 24 $ movies.\n\n**Answer: 24**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- **First test**: 75 questions, completed at 5 questions per hour, with **8 hours**.\n- **Second test**: 100 questions, completed at 5 questions per hour, with **6 hours**.\n\n### Step 1: Calculate how many questions Mark completed on each test.\n\n**First test:**\n- Rate = 5 questions/hour\n- Time = 8 hours\n- Questions completed = $ 5 \\times 8 = 40 $\n\n**Second test:**\n- Rate = 5 questions/hour\n- Time = 6 hours\n- Questions completed = $ 5 \\times 6 = 30 $\n\n### Step 2: Total questions completed = $ 40 + 30 = 70 $\n\n### Step 3: Total questions = $ 75 + 100 = 175 $\n\n### Step 4: Questions left incomplete = $ 175 - 70 = 105 $\n\n**Answer: 105**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are told:\n\n- Lily made **50 friends**.\n- Amy made **20 more friends** than Lily.\n\nSo, Amy made:  \n$ 50 + 20 = 70 $ friends.\n\nTogether, Lily and Amy have:  \n$ 50 + 70 = \\boxed{120} $ friends."
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Total oranges = 25  \n- 1 is bad  \n- 20% are unripe  \n- 2 are sour  \n- The rest are good  \n\n### Step 1: Find the number of unripe oranges  \n20% of 25 = $ 0.20 \\times 25 = 5 $ unripe oranges.\n\n### Step 2: Count the bad, unripe, and sour oranges  \n- Bad: 1  \n- Unripe: 5  \n- Sour: 2  \n\nTotal non-good oranges = $ 1 + 5 + 2 = 8 $\n\n### Step 3: Subtract from total to find good oranges  \nGood oranges = $ 25 - 8 = 17 $\n\n### \u2705 Final Answer: **17**"
+      },
+      {
+        "cat": "Math",
+        "gen": "The cost of 6 erasers is $6 \\times 2 = 12$.  \nThe cost of 8 pencils is $8 \\times 3 = 24$.  \nTotal cost is $12 + 24 = 36$.  \n\n**Answer: 36**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Tyrion changes his face mask 2 times every time he goes out.  \nHe goes out 3 times a day.  \nSo, per day, he uses:  \n$ 2 \\times 3 = 6 $ face masks.  \n\nOver 2 days:  \n$ 6 \\times 2 = 12 $ face masks.  \n\n**Answer: 12**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Snowflake stamps: 16  \n- Truck stamps: 3 more than snowflake stamps  \n- Rose stamps: 9 fewer than truck stamps  \n\n### Step-by-step:\n\n1. **Truck stamps** = 16 + 3 = **19**  \n2. **Rose stamps** = 19 - 9 = **10**  \n3. **Total stamps** = 16 (snowflake) + 19 (truck) + 10 (rose) = **45**\n\n### Final Answer: **45**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's break it down step by step:\n\n1. **Initial number of fairies**: 50  \n2. **Friend sees half as many fairies from the east**:  \n   Half of 50 is $ \\frac{50}{2} = 25 $  \n   So, 25 more fairies join.  \n   Total now: $ 50 + 25 = 75 $  \n3. **Ten minutes later, 30 fairies flew away**:  \n   $ 75 - 30 = 45 $\n\n**Final answer: 45**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Convert 4 feet to inches:  \n4 feet \u00d7 12 inches/foot = 48 inches  \n\nDivide by the length of each piece:  \n48 \u00f7 6 = 8  \n\n**Answer: 8**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Total rows = 4  \n- Seats per row = 18  \n- Total seats = $ 4 \\times 18 = 72 $  \n- Administrators occupy $ \\frac{1}{4} $ of the seats:  \n  $$\n  \\frac{1}{4} \\times 72 = 18 \\text{ seats}\n  $$  \n- Remaining seats = $ 72 - 18 = 54 $  \n- Parents occupy $ \\frac{1}{3} $ of the remaining seats:  \n  $$\n  \\frac{1}{3} \\times 54 = 18 \\text{ seats}\n  $$  \n- Remaining seats for students = $ 54 - 18 = 36 $\n\n**Answer:** $ \\boxed{36} $"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's break it down step by step:\n\n- Let the cost of **one carrot** be $ x $.\n- The **salad** costs $6.\n- The **yogurt** is half the price of the salad, so it costs $ 6 / 2 = 3 $.\n- Ellen eats **2 carrots**, **1 salad**, and **1 yogurt** each day.\n- Total cost per day is $11.\n\nSo the equation is:\n\n$$\n2x + 6 + 3 = 11\n$$\n\nSimplify:\n\n$$\n2x + 9 = 11\n$$\n\nSubtract 9 from both sides:\n\n$$\n2x = 2\n$$\n\nDivide by 2:\n\n$$\nx = 1\n$$\n\n**Answer: 1**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are told:\n\n- Sara scored **8** points.\n- After scoring **14** points, Erin now has **three times more** points than Sara.\n\nSo, after scoring 14 points, Erin's total is:\n\n$$\n3 \\times 8 = 24\n$$\n\nThis means Erin had:\n\n$$\n24 - 14 = 10\n$$\n\n**Answer:** $\\boxed{10}$"
+      },
+      {
+        "cat": "Math",
+        "gen": "Scarlett spent:\n\n- $10.00 for the aquarium  \n- 2 bags of rocks at $2.50 each: $2.50 \u00d7 2 = $5.00  \n- 3 pieces of coral at $2.00 each: $2.00 \u00d7 3 = $6.00  \n- 20 fish at $0.50 each: $0.50 \u00d7 20 = $10.00  \n- $2.00 for fish food  \n\nTotal:  \n$10.00 + $5.00 + $6.00 + $10.00 + $2.00 = **$33.00**\n\n**Answer: 33**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- 2 complexes with **200 apartments each**.\n- The **third complex** is **60% bigger** than the other two combined.\n- He collects garbage **3 times a week** from each complex.\n- He is paid **$0.40 per collection per apartment**.\n\n---\n\n### Step 1: Total apartments in first two complexes\n$$\n200 + 200 = 400 \\text{ apartments}\n$$\n\n### Step 2: Third complex is 60% bigger than the other two combined\n$$\n\\text{Third complex} = 400 + (0.6 \\times 400) = 400 + 240 = 640 \\text{ apartments}\n$$\n\n### Step 3: Total apartments across all three complexes\n$$\n400 + 640 = 1040 \\text{ apartments}\n$$\n\n### Step 4: Total collections per week\n$$\n1040 \\text{ apartments} \\times 3 \\text{ collections per apartment} = 3120 \\text{ collections}\n$$\n\n### Step 5: Total earnings per week"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given that Jerry is rolling a six-sided die. We are to find how much more likely it is that he rolls a number **greater than 3** than that he rolls **two even numbers in a row**, and express the result as a **percentage**.\n\n---\n\n### Step 1: Probability of rolling a number greater than 3\n\nA six-sided die has numbers: {1, 2, 3, 4, 5, 6}\n\nNumbers greater than 3: {4, 5, 6} \u2192 3 outcomes\n\nSo,  \n$$\nP(\\text{>3}) = \\frac{3}{6} = \\frac{1}{2}\n$$\n\n---\n\n### Step 2: Probability of rolling two even numbers in a row\n\nEven numbers on a die: {2, 4, 6} \u2192 3 outcomes\n\nProbability of rolling an even number on one roll:  \n$$\nP(\\text{even}) = \\frac{3}{6} = \\frac{1}{2}\n$$\n\nSince the rolls are independent, the probability of rolling two even numbers in a row is:  \n$$\nP(\\text{even, even}) = \\frac{1}{2}"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Each pack costs **$10.00** and contains **9 bagels**.\n- Ordering **4 packs** gives a **10% discount**.\n- We are to find the **cost per single bagel** after ordering 4 packs.\n\n---\n\n### Step 1: Total cost before discount\n$$\n4 \\text{ packs} \\times \\$10.00 = \\$40.00\n$$\n\n### Step 2: Apply 10% discount\n$$\n10\\% \\text{ of } \\$40.00 = 0.10 \\times 40 = \\$4.00\n$$\n$$\n\\text{Discounted total} = \\$40.00 - \\$4.00 = \\$36.00\n$$\n\n### Step 3: Total number of bagels\n$$\n4 \\text{ packs} \\times 9 \\text{ bagels/pack} = 36 \\text{ bagels}\n$$\n\n### Step 4: Cost per bagel\n$$\n\\frac{\\$36.00}{36 \\text{ bagels}} = \\$1.00 \\"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let the length of the shorter piece be $ x $ feet.  \nThen the longer piece is $ 4x $ feet.\n\nThe total length of the board is:\n\n$$\nx + 4x = 40\n$$\n\n$$\n5x = 40\n$$\n\n$$\nx = 8\n$$\n\nSo the longer piece is:\n\n$$\n4x = 4 \\times 8 = \\boxed{32}\n$$"
+      },
+      {
+        "cat": "Math",
+        "gen": "Imma feeds her 3 cats twice a day, using 60 grams of food each time.  \nTotal food per day = 60 grams \u00d7 2 = 120 grams.  \nNumber of days 720 grams will last = 720 \u00f7 120 = **6**.  \n\n**Answer: 6**."
+      },
+      {
+        "cat": "Math",
+        "gen": "We start with 60 elves.\n\n- A third of the elves quit:  \n  $ \\frac{1}{3} \\times 60 = 20 $ elves quit.\n\n- Remaining elves:  \n  $ 60 - 20 = 40 $\n\n- Then 10 more elves quit:  \n  $ 40 - 10 = 30 $\n\n**Final answer: 30**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- 7 candies of type A at $0.5 each  \n- 10 candies of type B at $0.75 each  \n- Adam paid $15\n\n**Step 1: Calculate the cost of type A candies**  \n$ 7 \\times 0.5 = 3.5 $\n\n**Step 2: Calculate the cost of type B candies**  \n$ 10 \\times 0.75 = 7.5 $\n\n**Step 3: Total cost**  \n$ 3.5 + 7.5 = 11 $\n\n**Step 4: Calculate change from $15**  \n$ 15 - 11 = 4 $\n\n**Answer: 4**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Elvis drives **west** for **5 hours** at **18 mph**.\n- Then he drives **east** for **8 hours** at **18 mph**.\n- We are to find how far he is from his house.\n\n### Step 1: Calculate distance west\n$$\n\\text{Distance west} = 5 \\text{ hours} \\times 18 \\text{ mph} = 90 \\text{ miles}\n$$\n\n### Step 2: Calculate distance east\n$$\n\\text{Distance east} = 8 \\text{ hours} \\times 18 \\text{ mph} = 144 \\text{ miles}\n$$\n\n### Step 3: Net displacement\nSince he first went **west** and then **east**, the net displacement is:\n$$\n\\text{Net displacement} = 144 \\text{ miles east} - 90 \\text{ miles west} = 54 \\text{ miles east}\n$$\n\n### Final Answer:\n$$\n\\boxed{54}\n$$"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- **12-hour stay**: 1000 pesos  \n- **24-hour stay**: 1600 pesos  \n- **Additional hour after 12 hours**: 70 pesos  \n- **Cameron arrives at 5 pm and leaves at 10 am the next day**  \n- He chooses the **12-hour base rate + additional hours** instead of the 24-hour rate.\n\n---\n\n### Step 1: Calculate total stay in hours\n\n- From **5 pm to 10 am** is **17 hours**.\n\n---\n\n### Step 2: Calculate cost with 12-hour base + additional hours\n\n- First 12 hours: **1000 pesos**\n- Remaining hours: **17 - 12 = 5 hours**\n- Additional cost: **5 \u00d7 70 = 350 pesos**\n\n**Total cost with additional hours**:  \n**1000 + 350 = 1350 pesos**\n\n---\n\n### Step 3: Compare with 24-hour rate\n\n- 24-hour rate: **1600 pesos**\n\n---\n\n### Step 4: Calculate savings\n\n**Savings = 16"
+      },
+      {
+        "cat": "Math",
+        "gen": "To calculate the total cost for Angela:\n\n1. **Base installation cost**: $129.00  \n   This includes:  \n   - 4 mirrors  \n   - 2 shelves  \n   - 1 chandelier  \n   - 10 pictures  \n\n2. **Angela's requirements**:  \n   - 6 mirrors  \n   - 2 chandeliers  \n   - 20 pictures  \n\n3. **Items included in base cost**:  \n   - Mirrors: 4 (Angela has 6 \u2192 2 extra)  \n   - Chandeliers: 1 (Angela has 2 \u2192 1 extra)  \n   - Pictures: 10 (Angela has 20 \u2192 10 extra)  \n\n4. **Extra items to install**:  \n   - Mirrors: 2  \n   - Chandeliers: 1  \n   - Pictures: 10  \n   - Total extra items: 13  \n\n5. **Cost for extra items**:  \n   $15.00 \u00d7 13 = $195.00  \n\n6. **Total cost**:  \n   $129.00 + $195.00 = **$324"
+      },
+      {
+        "cat": "Math",
+        "gen": "To find the value of the two houses combined:\n\n1. Herb's house is worth **$76,000**.\n2. Juan's house is **30% less expensive**, so it is **70% of Herb's house**.\n\n$$\n\\text{Juan's house} = 0.70 \\times 76,000 = 53,200\n$$\n\n$$\n\\text{Combined value} = 76,000 + 53,200 = \\boxed{129,200}\n$$"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Total movies: **600**\n- **1/3** of the movies are in series:  \n  $ \\frac{1}{3} \\times 600 = 200 $ movies  \n  Cost per series: **$6** (instead of $10)\n\n- Remaining movies:  \n  $ 600 - 200 = 400 $ movies\n\n- **40%** of the remaining are older movies:  \n  $ 0.4 \\times 400 = 160 $ movies  \n  Cost per older movie: **$5**\n\n- Remaining movies (non-series, non-older):  \n  $ 400 - 160 = 240 $ movies  \n  Cost per normal movie: **$10**\n\nNow calculate total cost:\n\n- Series: $ 200 \\times 6 = 1200 $\n- Older movies: $ 160 \\times 5 = 800 $\n- Normal movies: $ 240 \\times 10 = 2400 $\n\n**Total cost =**  \n$ 1200 + 80"
+      },
+      {
+        "cat": "Math",
+        "gen": "To find how many feet of crepe paper James needs, calculate the perimeter of the rectangular fence:\n\n$$\n\\text{Perimeter} = 2 \\times (\\text{length} + \\text{width}) = 2 \\times (20 + 15) = 2 \\times 35 = 70\n$$\n\n**Answer: 70**"
+      },
+      {
+        "cat": "Math",
+        "gen": "To find the total cost Mark pays, we calculate the cost of the cars, the tax, and the registration fees.\n\n1. **Cost of cars**:  \n   $ 12 \\text{ cars} \\times \\$20,000 = \\$240,000 $\n\n2. **Tax (10% of car cost)**:  \n   $ 0.10 \\times \\$240,000 = \\$24,000 $\n\n3. **Registration fees**:  \n   $ 12 \\text{ cars} \\times \\$1,000 = \\$12,000 $\n\n**Total cost**:  \n$ \\$240,000 + \\$24,000 + \\$12,000 = \\boxed{276000} $"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Total people: 90  \n- Each group has 9 people  \n- Number of groups = $ \\frac{90}{9} = 10 $  \n- $ \\frac{3}{5} $ of the groups had members who brought back 2 seashells each  \n- So, $ \\frac{3}{5} \\times 10 = 6 $ groups brought back seashells  \n- Each of these 6 groups had 9 people, and each person brought 2 seashells  \n- Total seashells = $ 6 \\times 9 \\times 2 = 108 $\n\n**Answer: 108**"
+      },
+      {
+        "cat": "Math",
+        "gen": "The cost of the foot-long fish sub is $40.  \nThe six-inch cold-cut combo sub costs three times as much:  \n$ 3 \\times 40 = 120 $.  \n\nTotal cost for lunch:  \n$ 40 + 120 = 160 $.  \n\n**Final answer: 160**."
+      },
+      {
+        "cat": "Math",
+        "gen": "Johnny started with $20 and added $10, so he had:\n\n$$\n20 + 10 = 30\n$$\n\nThis amount tripled in a year:\n\n$$\n30 \\times 3 = 90\n$$\n\n**Final answer: 90**"
+      },
+      {
+        "cat": "Math",
+        "gen": "The winner got $ \\frac{3}{4} $ of the votes, and the total number of students who voted is 80.\n\nVotes for the winner:  \n$$\n\\frac{3}{4} \\times 80 = 60\n$$\n\nVotes for the loser:  \n$$\n80 - 60 = 20\n$$\n\n**Answer: 20**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Cost of one night at the hotel = $80  \n- Helen stayed for **3 nights**, so total hotel cost = $ 3 \\times 80 = 240 $  \n- Each bus trip cost **10% of the price of one night at the hotel** = $ 0.10 \\times 80 = 8 $  \n- Helen took **7 bus trips**, so total bus cost = $ 7 \\times 8 = 56 $\n\nTotal cost = Hotel cost + Bus cost  \n= $ 240 + 56 = 296 $\n\n**Answer: 296**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Price of a **diamond jewel** = $2000  \n- Price of a **gold jewel** = $ \\frac{4}{5} $ times the price of a diamond jewel  \n- Price of a **silver jewel** = $400 less than the price of a gold jewel  \n\n### Step 1: Find the price of the gold jewel  \n$$\n\\text{Gold jewel} = \\frac{4}{5} \\times 2000 = 1600\n$$\n\n### Step 2: Find the price of the silver jewel  \n$$\n\\text{Silver jewel} = 1600 - 400 = 1200\n$$\n\n### Step 3: Find the total price of all three jewels  \n$$\n\\text{Total} = 2000 + 1600 + 1200 = \\boxed{4800}\n$$"
+      },
+      {
+        "cat": "Math",
+        "gen": "Nani is 8 years old.  \nHis brother is twice his age: $ 2 \\times 8 = 16 $ years old.  \nNani's sister is 25% younger than him:  \n$ 25\\% $ of 8 is $ 0.25 \\times 8 = 2 $, so the sister is $ 8 - 2 = 6 $ years old.  \n\nTotal age = $ 8 + 16 + 6 = 30 $.\n\n**Answer: 30**"
+      },
+      {
+        "cat": "Math",
+        "gen": "The candle burns from 1:00 PM to 5:00 PM, which is a total of 4 hours.  \nIt melts by 2 centimeters every hour.  \n\nSo, the total melting is:  \n$ 4 \\text{ hours} \\times 2 \\text{ cm/hour} = 8 \\text{ cm} $\n\n**Answer: 8**"
+      },
+      {
+        "cat": "Math",
+        "gen": "To find the total cost of the potting soil, follow these steps:\n\n1. **Calculate the volume of one raised bed:**\n   $$\n   \\text{Volume} = \\text{width} \\times \\text{length} \\times \\text{height} = 2 \\times 8 \\times 2 = 32 \\text{ cubic feet}\n   $$\n\n2. **Calculate the total volume for 10 beds:**\n   $$\n   10 \\times 32 = 320 \\text{ cubic feet}\n   $$\n\n3. **Determine how many bags are needed:**\n   $$\n   \\frac{320}{2} = 160 \\text{ bags}\n   $$\n\n4. **Calculate the total cost:**\n   $$\n   160 \\times 12 = 1920\n   $$\n\n**Final Answer: 1920**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's define:\n\n- Let $ r $ be the number of **red** balloons.\n- Let $ y $ be the number of **yellow** balloons.\n\nWe are given:\n\n- Each red balloon was hit with **2** pieces of bologna.\n- Each yellow balloon was hit with **3** pieces of bologna.\n- Total bologna thrown: **58**\n- Number of red balloons: **20**\n\nSo, the total bologna thrown is:\n\n$$\n2r + 3y = 58\n$$\n\nSubstitute $ r = 20 $:\n\n$$\n2(20) + 3y = 58 \\\\\n40 + 3y = 58 \\\\\n3y = 18 \\\\\ny = 6\n$$\n\n### Final Answer: **6**"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) thermal energy converted to potential energy\n\n**Explanation:**  \nIn regenerative braking systems, the kinetic energy of the moving vehicle is converted into electrical energy, which is then stored in the battery as chemical energy. However, the question asks about the type of energy conversion that occurs during braking. During braking, the kinetic"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) clay"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) water bath"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) 3%"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) They are different substances."
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) Rain gauge"
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) mass"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) a bird flying south for the winter"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D"
+      },
+      {
+        "cat": "ARC",
+        "gen": "B"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) parent isotopes"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) calcium (Ca)"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) decrease"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) wheel and axle"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) ozone."
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) month."
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) Dinosaurs lived on Earth before the mammals."
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) propulsion"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) mushrooms and bacteria"
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) weight."
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) Fe and O"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) take in nutrients."
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) smaller"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) leaf"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) hand lens"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) electrical conductivity"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) increasing the supply of fish with the use of fish farms"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) rock containing fossilized seashells found on a mountaintop"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) hand lens"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) a fulcrum"
+      },
+      {
+        "cat": "ARC",
+        "gen": "Reply with only the letter of the correct option (A, B, C, or D)."
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) friction"
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) helium."
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) flashlights and extra batteries"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) a major earthquake happening in a mountain range"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) It was converted to thermal energy."
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) They are composed mostly of ice."
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) renewable resources"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) remove his number from the class result"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) a moon"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) Friction from the ground"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) Organize a river cleanup program."
+      },
+      {
+        "cat": "ARC",
+        "gen": "A\n\nA cross between a homozygous dominant tall plant (TT) and a homozygous recessive short plant (tt) will result in all offspring being heterozygous (Tt), which expresses the dominant tall phenotype. Therefore, 100% of the offspring will be tall."
+      },
+      {
+        "cat": "ARC",
+        "gen": "D"
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) They are both waves."
       }
     ],
     "SAE-PCA4 HDBSCAN": [
       {
         "cat": "Math",
-        "gen": "408"
+        "gen": "Let the ages of Darrell and Allen be $7x$ and $11x$ respectively, since their ages are in the ratio 7:11.\n\nTheir total age is:\n\n$$\n7x + 11x = 162\n$$\n\n$$\n18x = 162\n$$\n\n$$\nx = 9\n$$\n\nSo, Allen's current age is:\n\n$$\n11x = 11 \\times 9 = 99\n$$\n\nAllen's age 10 years from now is:\n\n$$\n99 + 10 = \\boxed{109}\n$$"
       },
       {
         "cat": "Math",
-        "gen": "Subtract 7 from both sides:  \n3x = 15  \n\nDivide by 3:  \nx = 5"
+        "gen": "We are given a system of exchanges between stickers and buttons. Let's break it down step by step.\n\n---\n\n### **Initial Stickers:**\n- **Small stickers:** 30\n- **Large stickers:** 40\n\n---\n\n### **Step 1: Trade 90% of small stickers for large buttons**\n\n- 90% of 30 small stickers = $ 0.9 \\times 30 = 27 $ small stickers\n- Each small sticker is worth **1 small button**, so:\n  - 27 small stickers = **27 small buttons**\n- But the question says she **trades** them for **large buttons**.\n- A **large button** is worth **3 small stickers**, so:\n  - 27 small stickers = $ \\frac{27}{3} = 9 $ large buttons\n\nSo, after this trade:\n- **Small stickers left:** $ 30 - 27 = 3 $\n- **Large buttons gained:** 9\n- **Large stickers still:** 40\n\n---\n\n### **Step 2: Trade 50% of large stickers for large buttons**\n\n- 50% of 40 large stickers = $ 0"
       },
       {
-        "cat": "Code",
-        "gen": "return s[::-1]"
+        "cat": "Math",
+        "gen": "Let's break it down:\n\n- Indras has **6** letters.\n- Half of that is $ \\frac{6}{2} = 3 $.\n- Her sister's name has **4 more** than that: $ 3 + 4 = 7 $ letters.\n\nTotal letters in both names:  \n$ 6 + 7 = 13 $\n\n**Answer: 13**"
       },
       {
-        "cat": "Code",
-        "gen": "The `len([10, 20, 30, 40])` returns `4`."
+        "cat": "Math",
+        "gen": "We are given the following information:\n\n- Bethany can run **10 laps** in one hour.\n- Trey can run **4 more laps** than Bethany \u2192 $10 + 4 = 14$ laps.\n- Shaelyn can run **half as many laps** as Trey \u2192 $14 \\div 2 = 7$ laps.\n- Quinn can run **2 fewer laps** than Shaelyn \u2192 $7 - 2 = 5$ laps.\n\nNow, we find how many **more laps** Bethany can run compared to Quinn:\n\n$$\n10 - 5 = \\boxed{5}\n$$\n\n**Answer: 5**"
       },
       {
-        "cat": "Summ",
-        "gen": "The cat sat on the warm windowsill, watching the rain fall outside."
+        "cat": "Math",
+        "gen": "We are given the following:\n\n- **First street**: 5 children.\n- **Second street**: Each child is joined by another child \u2192 5 \u00d7 2 = 10 children.\n- **Third street**: Each child is joined by 2 children \u2192 10 \u00d7 3 = 30 children.\n- **Then**: The original 5 children leave.\n\nSo, the total number of children following the truck is:\n\n$$\n30 \\text{ (after third street)} - 5 \\text{ (original children who left)} = \\boxed{25}\n$$\n\n**Answer: 25**"
       },
       {
-        "cat": "Summ",
-        "gen": "I would appreciate it if you could send me the file at your earliest convenience."
+        "cat": "Math",
+        "gen": "We are given:\n\n- Kim usually sleeps from **10 p.m. to 6 a.m.**, which is **8 hours = 480 minutes**.\n- On this day, she **woke up 5 minutes earlier than usual**, so she **woke up at 5:55 a.m.** instead of 6 a.m.\n- She **sleepwalked from 2:15 a.m. to 2:38 a.m.**, which is **23 minutes**.\n- During that time, she was **not sleeping** on her bed.\n\nWe are to find how many **minutes she slept on her bed** that day.\n\n---\n\n### Step-by-step:\n\n1. **Usual sleep time**: 10 p.m. to 6 a.m. = **480 minutes**.\n2. **She woke up 5 minutes earlier**: 6 a.m. - 5 minutes = **5:55 a.m.**\n3. **She slept from 10 p.m. to 5:55 a.m.**  \n   - From 10 p.m. to 6 a.m. is 8 hours = 480 minutes.\n   - From 6"
+      },
+      {
+        "cat": "Math",
+        "gen": "We'll track the number of bananas step by step:\n\n1. **Start**: Gunther had **48** bananas.\n2. **Arnold steals half**:  \n   $ 48 \\div 2 = 24 $ stolen, so **24** bananas left.\n3. **Gunther adds 25**:  \n   $ 24 + 25 = 49 $ bananas.\n4. **Arnold steals 12**:  \n   $ 49 - 12 = 37 $ bananas.\n5. **Gunther adds 6**:  \n   $ 37 + 6 = 43 $ bananas.\n\n**Final answer: 43**."
+      },
+      {
+        "cat": "Math",
+        "gen": "We are told:\n\n- Jonathan has **2/3 as many measuring spoons as measuring cups**.\n- He has **two dozen cups**, which is **24 cups**.\n- He **gifts Pedro 6 measuring spoons**.\n- We are to find the **total number of utensils** (measuring spoons + measuring cups) **remaining**.\n\n---\n\n### Step 1: Calculate the number of measuring spoons\nJonathan has $ \\frac{2}{3} $ as many measuring spoons as measuring cups:\n\n$$\n\\text{Measuring spoons} = \\frac{2}{3} \\times 24 = 16\n$$\n\n---\n\n### Step 2: Subtract the spoons given to Pedro\n$$\n\\text{Remaining spoons} = 16 - 6 = 10\n$$\n\n---\n\n### Step 3: Total utensils remaining\n$$\n\\text{Total utensils} = \\text{Remaining spoons} + \\text{Measuring cups} = 10 + 24 = \\boxed{34}\n$$\n\n---\n\n**Final Answer:** $\\boxed{34}$"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's solve step by step:\n\n- The cat's speed = 15 feet/second  \n- The cat is 5 times faster than the turtle, so the turtle's speed = $ \\frac{15}{5} = 3 $ feet/second  \n- In 40 seconds, the turtle crawls: $ 3 \\times 40 = 120 $ feet\n\n**Answer: 120**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let\u2019s define the number of flights the **first plane** makes in one day as $ x $.\n\n### Step 1: Understand the distribution of the first plane's flights\n- It goes to **Greece** for $ \\frac{3}{4}x $ flights.\n- The remaining flights are $ x - \\frac{3}{4}x = \\frac{1}{4}x $.\n- These remaining flights are **split equally** between **France** and **Germany**, so:\n  - Flights to **France** = $ \\frac{1}{8}x $\n  - Flights to **Germany** = $ \\frac{1}{8}x $\n\n### Step 2: Use the information about the second plane\n- The **second plane** makes **44 trips** to **Poland**.\n- These 44 trips are **half** the number of trips the **first plane** makes in a day.\n- So, the first plane makes $ 2 \\times 44 = 88 $ flights in a day.\n\n### Step 3: Find the number of flights to France\nFrom earlier, the number of flights to **France** is:\n$$\n\\frac{1}{8}"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given the following:\n\n- **Red balloons**: 25  \n- **Green balloons**: 7  \n- **Yellow balloons**: 12  \n\n### Step 1: Red Balloons\n- 40% of red balloons burst:  \n  $ 0.40 \\times 25 = 10 $  \n  Remaining red balloons:  \n  $ 25 - 10 = 15 $\n\n### Step 2: Yellow Balloons\n- Sally released half of the yellow balloons:  \n  $ \\frac{1}{2} \\times 12 = 6 $  \n  Remaining yellow balloons:  \n  $ 12 - 6 = 6 $\n\n### Step 3: Blue Balloons\n- 8 blue balloons are caught in a tree.  \n- Sally adds 75% of them:  \n  $ 0.75 \\times 8 = 6 $  \n  So, she adds 6 blue balloons.\n\n### Step 4: Total Balloons Carried into School\n- Red: 15  \n- Green: 7  \n- Yellow: 6  \n- Blue: 6  \n\n**Total** = $ 15 +"
+      },
+      {
+        "cat": "Math",
+        "gen": "Total fruit bought: 3 + 5 + 6 = 14  \nFruit eaten: 2  \nFruit left: 14 - 2 = 12  \n\n**Answer: 12**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- **Orange drink**: 10 liters, 2/3 water  \n- **Pineapple drink**: 15 liters, 3/5 water  \n- **Spill**: 1 liter of orange drink  \n- **Final volume**: 24 liters (after spill)\n\n---\n\n### Step 1: Calculate water in orange drink before spill\n\n$$\n\\text{Water in orange drink} = \\frac{2}{3} \\times 10 = \\frac{20}{3} \\approx 6.6667 \\text{ liters}\n$$\n\nAfter spilling 1 liter of orange drink, the remaining orange drink is:\n\n$$\n10 - 1 = 9 \\text{ liters}\n$$\n\nSo, the remaining water in orange drink is:\n\n$$\n\\frac{2}{3} \\times 9 = 6 \\text{ liters}\n$$\n\n---\n\n### Step 2: Calculate water in pineapple drink\n\n$$\n\\text{Water in pineapple drink} = \\frac{3}{5} \\times 15 = 9 \\text{ liters}\n$$\n\n---\n\n### Step 3: Total water in final mixture\n\n$$\n\\text{Total water}"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's break it down:\n\n- Movies on Saturday: 4  \n- Movies on Sunday: $ \\frac{1}{2} \\times 4 = 2 $  \n- Total per weekend: $ 4 + 2 = 6 $ movies  \n\nFor 4 weeks:  \n$ 6 \\times 4 = 24 $ movies  \n\n**Answer: 24**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- **First test**: 75 questions, completed at 5 questions per hour, with **8 hours**.\n- **Second test**: 100 questions, completed at 5 questions per hour, with **6 hours**.\n\n### Step 1: Calculate how many questions Mark completed on each test.\n\n**First test:**\n- Rate = 5 questions/hour\n- Time = 8 hours\n- Questions completed = $ 5 \\times 8 = 40 $\n\n**Second test:**\n- Rate = 5 questions/hour\n- Time = 6 hours\n- Questions completed = $ 5 \\times 6 = 30 $\n\n### Step 2: Total questions completed = $ 40 + 30 = 70 $\n\n### Step 3: Total questions = $ 75 + 100 = 175 $\n\n### Step 4: Questions left incomplete = $ 175 - 70 = 105 $\n\n**Answer: 105**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are told:\n\n- Lily made **50 friends**.\n- Amy made **20 more friends** than Lily.\n\nSo, Amy made:  \n$ 50 + 20 = 70 $ friends.\n\nTogether, Lily and Amy have:  \n$ 50 + 70 = 120 $ friends.\n\n**Answer: 120**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Total oranges = 25  \n- 1 is bad  \n- 20% are unripe  \n- 2 are sour  \n- The rest are good  \n\n### Step 1: Find the number of unripe oranges  \n20% of 25 = $ 0.20 \\times 25 = 5 $ unripe oranges.\n\n### Step 2: Count the bad, unripe, and sour oranges  \n- Bad: 1  \n- Unripe: 5  \n- Sour: 2  \n\nTotal non-good oranges = $ 1 + 5 + 2 = 8 $\n\n### Step 3: Subtract from total to find good oranges  \nGood oranges = $ 25 - 8 = 17 $\n\n### \u2705 Final Answer: **17**"
+      },
+      {
+        "cat": "Math",
+        "gen": "To find the total cost of 6 erasers and 8 pencils:\n\n- Cost of 6 erasers: $6 \\times 2 = 12$\n- Cost of 8 pencils: $8 \\times 3 = 24$\n\nTotal cost: $12 + 24 = 36$\n\n**Answer: 36**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Tyrion changes his face mask 2 times every time he goes out.  \nHe goes out 3 times a day.  \nSo, per day, he uses:  \n$ 2 \\times 3 = 6 $ face masks.  \n\nOver 2 days:  \n$ 6 \\times 2 = 12 $ face masks.  \n\n**Answer: 12**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Snowflake stamps: 16  \n- Truck stamps: 3 more than snowflake stamps  \n- Rose stamps: 9 fewer than truck stamps  \n\n### Step-by-step:\n\n1. **Truck stamps** = 16 + 3 = **19**  \n2. **Rose stamps** = 19 - 9 = **10**  \n\n### Total stamps = Snowflake + Truck + Rose  \n= 16 + 19 + 10 = **45**\n\n**Answer: 45**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are told:\n\n- Katelyn initially saw **50 fairies**.\n- Then, **half as many** fairies (i.e., 25) came from the east.\n- Then, **30 fairies flew away**.\n\nSo, the total number of fairies remaining is:\n\n$$\n50 + 25 - 30 = 45\n$$\n\n**Answer: 45**"
+      },
+      {
+        "cat": "Math",
+        "gen": "First, convert 4 feet to inches:  \n4 feet \u00d7 12 inches/foot = 48 inches.\n\nNow divide by the length of each piece:  \n48 inches \u00f7 6 inches/piece = 8 pieces.\n\n**Answer: 8**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Total rows = 4  \n- Seats per row = 18  \n- Total seats = $ 4 \\times 18 = 72 $  \n- Administrators occupy $ \\frac{1}{4} $ of the seats:  \n  $$\n  \\frac{1}{4} \\times 72 = 18 \\text{ seats}\n  $$  \n- Remaining seats = $ 72 - 18 = 54 $  \n- Parents occupy $ \\frac{1}{3} $ of the remaining seats:  \n  $$\n  \\frac{1}{3} \\times 54 = 18 \\text{ seats}\n  $$  \n- Remaining seats for students = $ 54 - 18 = 36 $\n\n**Answer:** $ \\boxed{36} $"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's define the variables:\n\n- Let the cost of **one carrot** be $ x $.\n- The **salad** costs $6.\n- The **yogurt** is half the price of the salad, so it costs $ \\frac{6}{2} = 3 $.\n\nEllen buys:\n- 2 carrots \u2192 $ 2x $\n- 1 salad \u2192 $ 6 $\n- 1 yogurt \u2192 $ 3 $\n\nTotal cost per day:  \n$$\n2x + 6 + 3 = 11\n$$\n\nSolve for $ x $:\n\n$$\n2x + 9 = 11 \\\\\n2x = 2 \\\\\nx = 1\n$$\n\n**Answer: 1**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's break it down step by step:\n\n- Sara scored **8** points.\n- After scoring **14** points, Erin now has **three times more** points than Sara.\n\nSo, after scoring 14 points, Erin's total is:\n\n$$\n3 \\times 8 = 24 \\text{ points}\n$$\n\nThis means Erin had:\n\n$$\n24 - 14 = 10 \\text{ points before scoring the additional 14}\n$$\n\n**Answer: 10**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We calculate the total cost step by step:\n\n- Aquarium: $10.00  \n- Rocks: 2 \u00d7 $2.50 = $5.00  \n- Coral: 3 \u00d7 $2.00 = $6.00  \n- Fish: 20 \u00d7 $0.50 = $10.00  \n- Fish food: $2.00  \n\nTotal = $10.00 + $5.00 + $6.00 + $10.00 + $2.00 = **$33.00**\n\n**Answer: 33**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- 2 complexes with **200 apartments each**.\n- The **third complex** is **60% bigger** than the other two combined.\n- He collects garbage **3 times a week** from each complex.\n- He is paid **$0.40 per collection per apartment**.\n\n---\n\n### Step 1: Total apartments in first two complexes\n$$\n200 + 200 = 400 \\text{ apartments}\n$$\n\n### Step 2: Third complex is 60% bigger than the other two combined\n$$\n\\text{Third complex} = 400 + (0.6 \\times 400) = 400 + 240 = 640 \\text{ apartments}\n$$\n\n### Step 3: Total apartments across all three complexes\n$$\n400 + 640 = 1040 \\text{ apartments}\n$$\n\n### Step 4: Total collections per week\n$$\n1040 \\text{ apartments} \\times 3 \\text{ collections per apartment} = 3120 \\text{ collections}\n$$\n\n### Step 5: Total earnings per week"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's break this down step by step.\n\n### Step 1: Probability of rolling a number greater than 3\nA six-sided die has numbers: 1, 2, 3, 4, 5, 6.\n\nNumbers greater than 3 are: 4, 5, 6 \u2192 3 outcomes.\n\nSo, the probability is:\n\n$$\nP(\\text{>3}) = \\frac{3}{6} = \\frac{1}{2} = 0.5\n$$\n\n### Step 2: Probability of rolling two even numbers in a row\nEven numbers on a die: 2, 4, 6 \u2192 3 outcomes.\n\nProbability of rolling an even number on one roll:  \n$$\nP(\\text{even}) = \\frac{3}{6} = \\frac{1}{2}\n$$\n\nProbability of rolling two even numbers in a row:\n\n$$\nP(\\text{even, even}) = \\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4} = 0.25\n$$\n\n### Step 3: Difference in probability\n$$\n\\text{Difference} = 0.5 -"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Each pack costs **$10.00** and contains **9 bagels**.\n- Ordering **4 packs** gives a **10% discount**.\n- We are to find the **cost per single bagel** after ordering 4 packs.\n\n---\n\n### Step 1: Total cost before discount\n$$\n4 \\text{ packs} \\times \\$10.00 = \\$40.00\n$$\n\n### Step 2: Apply 10% discount\n$$\n10\\% \\text{ of } \\$40.00 = 0.10 \\times 40 = \\$4.00\n$$\n$$\n\\text{Discounted total} = \\$40.00 - \\$4.00 = \\$36.00\n$$\n\n### Step 3: Total number of bagels\n$$\n4 \\text{ packs} \\times 9 \\text{ bagels/pack} = 36 \\text{ bagels}\n$$\n\n### Step 4: Cost per bagel\n$$\n\\frac{\\$36.00}{36 \\text{ bagels}} = \\$1.00 \\"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let the length of the shorter piece be $ x $ feet.  \nThen the longer piece is $ 4x $ feet.\n\nThe total length of the board is:\n\n$$\nx + 4x = 40\n$$\n\n$$\n5x = 40\n$$\n\n$$\nx = 8\n$$\n\nSo the longer piece is:\n\n$$\n4x = 4 \\times 8 = 32\n$$\n\n**Answer: 32**"
+      },
+      {
+        "cat": "Math",
+        "gen": "To find how many days 720 grams of cat food will last:\n\n- Daily food consumption = 3 cats \u00d7 2 times/day \u00d7 60 grams = 360 grams/day  \n- Total food = 720 grams  \n- Days = 720 \u00f7 360 = **2**\n\n**Answer: 2**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We start with 60 elves.\n\n- A third of the elves quit:  \n  $ \\frac{1}{3} \\times 60 = 20 $ elves quit.\n\n- Remaining elves:  \n  $ 60 - 20 = 40 $\n\n- Then 10 more elves quit:  \n  $ 40 - 10 = 30 $\n\n**Final answer: 30**"
+      },
+      {
+        "cat": "Math",
+        "gen": "To find the change Adam received, we calculate the total cost of the candies and subtract it from the $15 he paid.\n\n- Cost of 7 candies of type A:  \n  $ 7 \\times 0.5 = 3.5 $\n\n- Cost of 10 candies of type B:  \n  $ 10 \\times 0.75 = 7.5 $\n\n- Total cost:  \n  $ 3.5 + 7.5 = 11 $\n\n- Change received:  \n  $ 15 - 11 = 4 $\n\n**Answer: 4**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Elvis drives **west** for **5 hours** at **18 mph**.\n- Then he drives **east** for **8 hours** at **18 mph**.\n- We are to find how far he is from his house.\n\n---\n\n### Step 1: Calculate distance traveled west\n$$\n\\text{Distance} = \\text{speed} \\times \\text{time} = 18 \\times 5 = 90 \\text{ miles}\n$$\n\n### Step 2: Calculate distance traveled east\n$$\n\\text{Distance} = 18 \\times 8 = 144 \\text{ miles}\n$$\n\n### Step 3: Determine net displacement\nSince he first went **west** (negative direction) and then **east** (positive direction), we subtract the westward distance from the eastward distance:\n\n$$\n\\text{Net displacement} = 144 - 90 = 54 \\text{ miles east}\n$$\n\n---\n\n### \u2705 Final Answer:\n$$\n\\boxed{54}\n$$"
+      },
+      {
+        "cat": "Math",
+        "gen": "To determine how much Cameron would save, we need to compare the cost of:\n\n1. **Paying for a 24-hour stay** (1600 pesos), and  \n2. **Paying for a 12-hour stay plus additional hours** at 70 pesos per hour.\n\n---\n\n### Step 1: Calculate total time of stay\n- Cameron arrives at **5 pm** and leaves at **10 am the next day**.\n- From **5 pm to 10 pm** is **5 hours**.\n- From **10 pm to 10 am** is **12 hours**.\n- **Total stay = 5 + 12 = 17 hours**\n\n---\n\n### Step 2: Cost of 24-hour stay\n- **1600 pesos**\n\n---\n\n### Step 3: Cost of 12-hour stay + additional hours\n- **12-hour stay = 1000 pesos**\n- **Additional hours = 17 - 12 = 5 hours**\n- **Cost of additional hours = 5 \u00d7 70 = 350 pesos**\n- **Total cost = 1000 + 350 = 13"
+      },
+      {
+        "cat": "Math",
+        "gen": "To calculate the total cost for Angela:\n\n1. **Base installation cost**: $129.00  \n   This includes:  \n   - 4 mirrors  \n   - 2 shelves  \n   - 1 chandelier  \n   - 10 pictures  \n\n2. **Angela's requirements**:  \n   - 6 mirrors  \n   - 2 chandeliers  \n   - 20 pictures  \n\n3. **Items included in base cost**:  \n   - Mirrors: 4 (Angela has 6 \u2192 2 extra)  \n   - Chandeliers: 1 (Angela has 2 \u2192 1 extra)  \n   - Pictures: 10 (Angela has 20 \u2192 10 extra)  \n\n4. **Extra items to install**:  \n   - Mirrors: 2  \n   - Chandeliers: 1  \n   - Pictures: 10  \n   - Total extra items: 13  \n\n5. **Cost for extra items**:  \n   $15.00 \u00d7 13 = $195.00  \n\n6. **Total cost**:  \n   $129.00 + $195.00 = **$324"
+      },
+      {
+        "cat": "Math",
+        "gen": "To find the value of the two houses combined:\n\n1. Herb's house is worth **$76,000**.\n2. Juan's house is **30% less expensive**, so it is **70% of Herb's house**.\n\n$$\n\\text{Juan's house} = 0.70 \\times 76,000 = 53,200\n$$\n\n$$\n\\text{Combined value} = 76,000 + 53,200 = 129,200\n$$\n\n**Final answer: 129200**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Total movies: 600  \n- A third of the movies are in series:  \n  $ \\frac{1}{3} \\times 600 = 200 $ movies  \n  Cost per series: $6  \n- Remaining movies: $ 600 - 200 = 400 $  \n- 40% of the remaining are older movies:  \n  $ 0.4 \\times 400 = 160 $ movies  \n  Cost per older movie: $5  \n- Remaining movies (non-series, non-older):  \n  $ 400 - 160 = 240 $ movies  \n  Cost per normal movie: $10  \n\nNow calculate total cost:\n\n- Series: $ 200 \\times 6 = 1200 $  \n- Older movies: $ 160 \\times 5 = 800 $  \n- Normal movies: $ 240 \\times 10 = 2400 $  \n\nTotal cost:  \n$ 1200 + 800 + 2400 = \\boxed{4400}"
+      },
+      {
+        "cat": "Math",
+        "gen": "To find how many feet of crepe paper James needs, calculate the perimeter of the rectangular fence:\n\n$$\n\\text{Perimeter} = 2 \\times (\\text{length} + \\text{width}) = 2 \\times (20 + 15) = 2 \\times 35 = 70\n$$\n\n**Answer: 70**"
+      },
+      {
+        "cat": "Math",
+        "gen": "To find the total amount Mark pays, we calculate the cost of the cars, the tax, and the registration fees.\n\n1. **Cost of cars**:  \n   $ 12 \\text{ cars} \\times \\$20,000 = \\$240,000 $\n\n2. **Tax (10% of car cost)**:  \n   $ 0.10 \\times \\$240,000 = \\$24,000 $\n\n3. **Registration fees**:  \n   $ 12 \\text{ cars} \\times \\$1,000 = \\$12,000 $\n\n**Total cost**:  \n$ \\$240,000 + \\$24,000 + \\$12,000 = \\boxed{276000} $"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Total people: 90  \n- Each group has 9 people  \n- Number of groups = $ \\frac{90}{9} = 10 $  \n- $ \\frac{3}{5} $ of the groups had members who brought back 2 seashells each  \n- So, $ \\frac{3}{5} \\times 10 = 6 $ groups brought back seashells  \n- Each of these 6 groups had 9 people, and each person brought 2 seashells  \n- Total seashells = $ 6 \\times 9 \\times 2 = 108 $\n\n**Answer: 108**"
+      },
+      {
+        "cat": "Math",
+        "gen": "To find the total cost of lunch at Subway:\n\n- Cost of foot-long fish sub = $40  \n- Cost of six-inch cold-cut combo sub = 3 \u00d7 $40 = $120  \n\nTotal cost = $40 + $120 = **$160**\n\n**Final answer: 160**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Johnny started with $20 and added $10, so he had:\n\n$$\n20 + 10 = 30\n$$\n\nThis amount tripled in a year:\n\n$$\n30 \\times 3 = 90\n$$\n\n**Final answer: 90**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let the total number of votes be 80.\n\nThe winner got $ \\frac{3}{4} $ of the votes:\n\n$$\n\\frac{3}{4} \\times 80 = 60\n$$\n\nSo, the loser got:\n\n$$\n80 - 60 = 20\n$$\n\n**Answer: 20**"
+      },
+      {
+        "cat": "Math",
+        "gen": "To find the total cost Helen paid for the hotel and bus travels, we calculate each part separately and then add them together.\n\n### Hotel cost:\n- 3 nights at $80 per night:\n$$\n3 \\times 80 = 240\n$$\n\n### Bus cost:\n- Each bus trip is 10% of the hotel cost per night:\n$$\n0.10 \\times 80 = 8\n$$\n- She took 7 bus trips:\n$$\n7 \\times 8 = 56\n$$\n\n### Total cost:\n$$\n240 + 56 = 296\n$$\n\n**Answer: 296**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Price of a **diamond jewel** = $2000  \n- Price of a **gold jewel** = $ \\frac{4}{5} $ times the price of a diamond jewel  \n- Price of a **silver jewel** = $400 less than the price of a gold jewel  \n\n### Step 1: Find the price of the gold jewel  \n$$\n\\text{Gold jewel} = \\frac{4}{5} \\times 2000 = 1600\n$$\n\n### Step 2: Find the price of the silver jewel  \n$$\n\\text{Silver jewel} = 1600 - 400 = 1200\n$$\n\n### Step 3: Find the total price of all three jewels  \n$$\n\\text{Total} = 2000 + 1600 + 1200 = \\boxed{4800}\n$$"
+      },
+      {
+        "cat": "Math",
+        "gen": "Nani is 8 years old.  \nHis brother is twice his age: $ 2 \\times 8 = 16 $ years.  \nNani's sister is 25% younger than him:  \n$ 25\\% $ of 8 is $ 0.25 \\times 8 = 2 $, so the sister is $ 8 - 2 = 6 $ years old.\n\nTotal age = $ 8 + 16 + 6 = 30 $.\n\n**Answer: 30**"
+      },
+      {
+        "cat": "Math",
+        "gen": "The candle burns from 1:00 PM to 5:00 PM, which is 4 hours.  \nIt melts 2 cm every hour.  \n\nTotal melted = 4 hours \u00d7 2 cm/hour = **8 cm**\n\n**Answer: 8**"
+      },
+      {
+        "cat": "Math",
+        "gen": "To find the total cost of the potting soil, follow these steps:\n\n1. **Calculate the volume of one raised bed:**\n   $$\n   \\text{Volume} = \\text{width} \\times \\text{length} \\times \\text{height} = 2 \\times 8 \\times 2 = 32 \\text{ cubic feet}\n   $$\n\n2. **Calculate the total volume for 10 beds:**\n   $$\n   10 \\times 32 = 320 \\text{ cubic feet}\n   $$\n\n3. **Determine how many bags are needed:**\n   $$\n   \\frac{320}{2} = 160 \\text{ bags}\n   $$\n\n4. **Calculate the total cost:**\n   $$\n   160 \\times 12 = 1920\n   $$\n\n**Final Answer:** 1920"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's define:\n\n- Let $ r $ be the number of **red** balloons.\n- Let $ y $ be the number of **yellow** balloons.\n\nWe are given:\n\n- Each red balloon was hit with **2** pieces of bologna.\n- Each yellow balloon was hit with **3** pieces of bologna.\n- Total bologna thrown: **58**\n- Number of red balloons: **20**\n\nSo, the total bologna thrown is:\n\n$$\n2r + 3y = 58\n$$\n\nSubstitute $ r = 20 $:\n\n$$\n2(20) + 3y = 58 \\\\\n40 + 3y = 58 \\\\\n3y = 18 \\\\\ny = 6\n$$\n\n### Final Answer: **6**"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A\n\nThis is an example of **kinetic energy converted to potential energy**, as the braking system recovers the kinetic energy of the moving car and stores it as potential energy in the batteries."
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) clay"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) water bath"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) 3%"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) They are different substances."
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) Rain gauge"
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) mass"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) a bird flying south for the winter"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D"
+      },
+      {
+        "cat": "ARC",
+        "gen": "B"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) parent isotopes"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) calcium (Ca)"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) decrease"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) wheel and axle"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) ozone."
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) month."
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) Dinosaurs lived on Earth before the mammals."
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) propulsion"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) mushrooms and bacteria"
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) weight."
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) Fe and O"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) take in nutrients."
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) smaller"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) leaf"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) hand lens"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) electrical conductivity"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) increasing the supply of fish with the use of fish farms"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) rock containing fossilized seashells found on a mountaintop"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) hand lens"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) a fulcrum"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) meter stick, microscope, and test tubes"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) friction"
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) helium."
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) flashlights and extra batteries"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) a major earthquake happening in a mountain range"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) It was converted to thermal energy."
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) They are composed mostly of ice."
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) renewable resources"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) remove his number from the class result"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) a moon"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) Friction from the ground"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) Organize a river cleanup program."
+      },
+      {
+        "cat": "ARC",
+        "gen": "A\n\nA cross between a homozygous dominant tall plant (TT) and a homozygous recessive short plant (tt) will result in all offspring being heterozygous (Tt), and since the tall allele (T) is dominant, all offspring will be tall."
+      },
+      {
+        "cat": "ARC",
+        "gen": "D"
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) They are both waves."
       }
     ],
     "SAE-Top1 (MatchN)": [
       {
         "cat": "Math",
-        "gen": "408"
+        "gen": "Let the ages of Darrell and Allen be $7x$ and $11x$ respectively, since their ages are in the ratio 7:11.\n\nTheir total age is:\n\n$$\n7x + 11x = 162\n$$\n\n$$\n18x = 162\n$$\n\n$$\nx = 9\n$$\n\nSo, Allen's current age is:\n\n$$\n11x = 11 \\times 9 = 99\n$$\n\nAllen's age 10 years from now will be:\n\n$$\n99 + 10 = \\boxed{109}\n$$"
       },
       {
         "cat": "Math",
-        "gen": "No solution.  \nThe equation $ 3x + 7 = 22 $ is a linear equation with one variable, so it has exactly one solution. Let's solve it step by step:\n\n1. Subtract 7 from both sides:  \n   $ 3x = 22 - 7 $  \n   $ 3x = 15 $\n\n2. Divide both sides by 3:  \n   $ x = \\"
+        "gen": "Let's break down the problem step by step.\n\n---\n\n### **Initial Stickers:**\n- **Small stickers:** 30\n- **Large stickers:** 40\n\n---\n\n### **Step 1: Trade 90% of small stickers for large buttons**\n\n- 90% of 30 small stickers = $ 0.9 \\times 30 = 27 $ small stickers\n- Each small sticker is worth **1 small button**, so she gets **27 small buttons**\n- She trades these **27 small stickers** for **large buttons** (since the question says she trades small stickers for large buttons)\n\nBut wait \u2014 the problem says:\n\n> \"She trades 90% of her small stickers for large buttons.\"\n\nSo she trades **27 small stickers** for **large buttons**.\n\nBut the value of a **small sticker** is **1 small button**, and a **large button** is worth **3 small stickers**.\n\nSo to get a **large button**, she needs to give **3 small stickers**.\n\nSo:\n\n- She has **27 small stickers** to trade\n- Each large button costs **3 small stickers**\n- So she can get $ \\frac{27}{3}"
       },
       {
-        "cat": "Code",
-        "gen": "You can reverse a string `s` in one line using Python's slicing feature:\n\n```python\ndef reverse_string(s): return s[::-1]\n```"
+        "cat": "Math",
+        "gen": "Indras has 6 letters.  \nHalf of that is $ \\frac{6}{2} = 3 $.  \nHer sister's name has $ 3 + 4 = 7 $ letters.  \n\nTotal letters in both names:  \n$ 6 + 7 = 13 $.\n\n**Answer: 13**"
       },
       {
-        "cat": "Code",
-        "gen": "It returns `4`."
+        "cat": "Math",
+        "gen": "Bethany runs 10 laps in one hour.  \nTrey runs 4 more laps than Bethany:  \n$$\n10 + 4 = 14 \\text{ laps}\n$$  \nShaelyn runs half as many laps as Trey:  \n$$\n14 \\div 2 = 7 \\text{ laps}\n$$  \nQuinn runs 2 fewer laps than Shaelyn:  \n$$\n7 - 2 = 5 \\text{ laps}\n$$  \nDifference between Bethany and Quinn:  \n$$\n10 - 5 = \\boxed{5}\n$$"
       },
       {
-        "cat": "Summ",
-        "gen": "The cat sat on the warm windowsill, watching the rain fall outside."
+        "cat": "Math",
+        "gen": "Let's break it down step by step:\n\n- **First street**: 5 children are chasing the truck.\n- **Second street**: Each of the 5 children is joined by another child \u2192 5 + 5 = **10 children**.\n- **Third street**: Each of the 10 children is joined by 2 more children \u2192 10 + (10 \u00d7 2) = 10 + 20 = **30 children**.\n- **Then**, the original 5 children leave \u2192 30 - 5 = **25 children**.\n\n**Final answer: 25**."
       },
       {
-        "cat": "Summ",
-        "gen": "I would appreciate it if you could send me the file as soon as possible."
+        "cat": "Math",
+        "gen": "Kim usually sleeps from 10 p.m. to 6 a.m., which is **8 hours** or **480 minutes**.\n\nOn this particular day:\n- She woke up **5 minutes earlier than usual**, so she was awake from **5:00 a.m.** to **6:00 a.m.** (instead of 5:55 a.m. to 6:00 a.m.).\n- She was **sleepwalking from 2:15 a.m. to 2:38 a.m.**, which is **23 minutes**.\n\nSo, during this time, she was **not sleeping** on her bed:\n- 23 minutes of sleepwalking\n- 5 minutes of early waking\n\nTotal time not sleeping on her bed:  \n**23 + 5 = 28 minutes**\n\nTherefore, her total sleep time on her bed is:  \n**480 - 28 = 452 minutes**\n\n**Answer: 452**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Gunther initially had 48 bananas.  \nArnold stole half:  \n$ 48 \\div 2 = 24 $ stolen, so 24 bananas left.\n\nNext day, Gunther added 25 bananas:  \n$ 24 + 25 = 49 $ bananas.\n\nArnold stole 12:  \n$ 49 - 12 = 37 $ bananas left.\n\nThird day, Gunther added 6 bananas:  \n$ 37 + 6 = 43 $\n\n**Final answer: 43**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's break it down step by step:\n\n- Jonathan has **two dozen measuring cups**, which is $ 2 \\times 12 = 24 $ cups.\n- He has $ \\frac{2}{3} $ as many **measuring spoons** as measuring cups:\n  $$\n  \\text{Measuring spoons} = \\frac{2}{3} \\times 24 = 16\n  $$\n- He gifts **6 measuring spoons** to Pedro:\n  $$\n  \\text{Remaining spoons} = 16 - 6 = 10\n  $$\n- Total utensils remaining = measuring cups + remaining spoons:\n  $$\n  24 + 10 = \\boxed{34}\n  $$\n\n**Answer: 34**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's solve step by step:\n\n- The cat's speed = 15 feet/second  \n- The cat is 5 times faster than the turtle, so the turtle's speed = $ \\frac{15}{5} = 3 $ feet/second  \n- In 40 seconds, the turtle crawls:  \n  $$\n  3 \\, \\text{feet/second} \\times 40 \\, \\text{seconds} = 120 \\, \\text{feet}\n  $$\n\n**Answer: 120**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's break down the problem step by step.\n\n---\n\n### Step 1: Define variables\n\nLet the number of flights the **first plane** makes in a day be $ x $.\n\n---\n\n### Step 2: Use the information about the second plane\n\n- The second plane makes **44 trips**.\n- These 44 trips are **half** the number of trips the first plane makes.\n\nSo:\n\n$$\n\\frac{1}{2}x = 44 \\Rightarrow x = 88\n$$\n\nSo the **first plane makes 88 flights** in a day.\n\n---\n\n### Step 3: Determine how the first plane's flights are distributed\n\n- The first plane goes to **Greece** for **three-quarters** of its flights:\n\n$$\n\\frac{3}{4} \\times 88 = 66 \\text{ flights to Greece}\n$$\n\n- The remaining flights are:\n\n$$\n88 - 66 = 22 \\text{ flights}\n$$\n\n- These 22 flights are **split equally** between **France** and **Germany**:\n\n$$\n\\frac{22}{2} = 11 \\text{ flights to France}\n$$\n\n---\n\n### \ufffd"
+      },
+      {
+        "cat": "Math",
+        "gen": "Sally initially had:\n\n- 25 red balloons  \n- 7 green balloons  \n- 12 yellow balloons  \n\n**Step 1: Red balloons burst**  \n40% of 25 red balloons burst:  \n$$\n0.4 \\times 25 = 10 \\text{ red balloons burst}\n$$  \nRemaining red balloons:  \n$$\n25 - 10 = 15\n$$\n\n**Step 2: Yellow balloons released**  \nShe released half of the 12 yellow balloons:  \n$$\n\\frac{1}{2} \\times 12 = 6 \\text{ yellow balloons released}\n$$  \nRemaining yellow balloons:  \n$$\n12 - 6 = 6\n$$\n\n**Step 3: Blue balloons added**  \nShe found 8 blue balloons and added 75% of them:  \n$$\n0.75 \\times 8 = 6 \\text{ blue balloons added}\n$$\n\n**Step 4: Total balloons carried into school**  \nAdd remaining red, green, yellow, and added blue balloons:  \n$$\n15 \\text{ (red)} + 7 \\text{ (green)} + 6 \\text{ ("
+      },
+      {
+        "cat": "Math",
+        "gen": "Kira bought 3 + 5 + 6 = 14 pieces of fruit.  \nLola ate 2 pieces.  \n14 - 2 = 12.  \n\nFinal answer: **12**."
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's break this down step by step:\n\n### Step 1: Initial contents\n- **Orange drink**: 10 liters, 2/3 water  \n  - Water = $ \\frac{2}{3} \\times 10 = \\frac{20}{3} \\approx 6.67 $ liters  \n  - Orange juice = $ 10 - \\frac{20}{3} = \\frac{10}{3} \\approx 3.33 $ liters\n\n- **Pineapple drink**: 15 liters, 3/5 water  \n  - Water = $ \\frac{3}{5} \\times 15 = 9 $ liters  \n  - Pineapple juice = $ 15 - 9 = 6 $ liters\n\n### Step 2: Spill 1 liter of orange drink\n- Spilled: 1 liter of orange drink  \n  - Water spilled = $ \\frac{2}{3} \\times 1 = \\frac{2}{3} $ liters  \n  - Remaining orange drink = $ 10 - 1 = 9 $ liters  \n  - Water in remaining orange drink = $ \\frac{20}{3} -"
+      },
+      {
+        "cat": "Math",
+        "gen": "Jill and her friends watch:\n\n- **4 movies on Saturday**  \n- **2 movies on Sunday** (half of 4)\n\nSo, they watch **6 movies per weekend**.\n\nIn 4 weeks, they watch:  \n$ 6 \\times 4 = 24 $ movies.\n\n**Answer: 24**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Mark completed the first test in 8 hours at a rate of 5 questions per hour:\n\n$$\n5 \\times 8 = 40 \\text{ questions}\n$$\n\nHe had 75 questions on the first test, so the number of incomplete questions is:\n\n$$\n75 - 40 = 35\n$$\n\nOn the second test, he completed:\n\n$$\n5 \\times 6 = 30 \\text{ questions}\n$$\n\nHe had 100 questions on the second test, so the number of incomplete questions is:\n\n$$\n100 - 30 = 70\n$$\n\nTotal incomplete questions:\n\n$$\n35 + 70 = \\boxed{105}\n$$"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's break it down:\n\n- Lily made **50** friends.\n- Amy made **20 more** friends than Lily, so Amy made $ 50 + 20 = 70 $ friends.\n- Together, they have $ 50 + 70 = 120 $ friends.\n\n**Answer: 120**"
+      },
+      {
+        "cat": "Math",
+        "gen": "The basket contains 25 oranges.\n\n- 1 is bad  \n- 20% are unripe:  \n  $ 20\\% \\times 25 = 5 $ unripe oranges  \n- 2 are sour  \n\nSo, the number of good oranges is:\n\n$$\n25 - 1 - 5 - 2 = 17\n$$\n\n**Answer: 17**"
+      },
+      {
+        "cat": "Math",
+        "gen": "The cost of 6 erasers is $6 \\times 2 = 12$.  \nThe cost of 8 pencils is $8 \\times 3 = 24$.  \nTotal cost is $12 + 24 = 36$.  \n\n**Answer: 36**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Tyrion changes his face mask 2 times every time he goes out.  \nHe goes out 3 times a day.  \nSo, masks per day = 2 \u00d7 3 = 6.  \nOver 2 days = 6 \u00d7 2 = **12**.\n\n**Answer: 12**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Max bought:\n\n- **Snowflake stamps**: 16  \n- **Truck stamps**: 16 + 3 = **19**  \n- **Rose stamps**: 19 - 9 = **10**\n\nTotal stamps = 16 + 19 + 10 = **45**\n\n**Answer: 45**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Katelyn initially saw **50 fairies**.\n\nThen, one of her friends saw **half as many** fairies come from the east:  \n$ \\frac{50}{2} = 25 $ fairies joined.\n\nSo, total fairies now:  \n$ 50 + 25 = 75 $\n\nThen, **30 fairies flew away**.\n\nFinal number of fairies remaining:  \n$ 75 - 30 = \\boxed{45} $"
+      },
+      {
+        "cat": "Math",
+        "gen": "Tracy used a 4-foot wire.  \nSince 1 foot = 12 inches, 4 feet = 4 \u00d7 12 = 48 inches.  \n\nThe wire was cut into pieces that are 6 inches long.  \nNumber of pieces = 48 \u00f7 6 = **8**.  \n\n**Answer: 8**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Total seats = 4 rows \u00d7 18 seats = 72 seats  \nSeats occupied by administrators = $ \\frac{1}{4} \\times 72 = 18 $  \nRemaining seats = 72 - 18 = 54  \n\nSeats occupied by parents = $ \\frac{1}{3} \\times 54 = 18 $  \nSeats occupied by students = 54 - 18 = 36  \n\n**Answer: 36**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's break it down step by step:\n\n- Let the cost of **one carrot** be $ x $.\n- The **salad** costs $6.\n- The **yogurt** is half the price of the salad, so it costs $ \\frac{6}{2} = 3 $.\n- Ellen eats **2 carrots**, **1 salad**, and **1 yogurt** each day.\n- Total cost per day is $11.\n\nSo the equation is:\n\n$$\n2x + 6 + 3 = 11\n$$\n\nSimplify:\n\n$$\n2x + 9 = 11\n$$\n\nSubtract 9 from both sides:\n\n$$\n2x = 2\n$$\n\nDivide by 2:\n\n$$\nx = 1\n$$\n\n### Final Answer: **1**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's break it down step by step:\n\n- Sara scored **8** points.\n- After scoring **14** points, Erin now has **three times more** points than Sara.\n\nSo, after scoring 14 points, Erin's total is:\n\n$$\n3 \\times 8 = 24 \\text{ points}\n$$\n\nThis means Erin had:\n\n$$\n24 - 14 = 10 \\text{ points before scoring the additional 14}\n$$\n\n**Answer: 10**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Scarlett spent:\n\n- $10.00 for the aquarium  \n- 2 bags of rocks at $2.50 each: $2.50 \u00d7 2 = $5.00  \n- 3 pieces of coral at $2.00 each: $2.00 \u00d7 3 = $6.00  \n- 20 fish at $0.50 each: $0.50 \u00d7 20 = $10.00  \n- $2.00 for fish food  \n\nTotal:  \n$10.00 + $5.00 + $6.00 + $10.00 + $2.00 = **$33.00**\n\n**Answer: 33**"
+      },
+      {
+        "cat": "Math",
+        "gen": "John collects garbage from 3 apartment complexes:\n\n- First two complexes: 200 apartments each  \n- Third complex: 60% bigger than the other two combined\n\n### Step 1: Total apartments in first two complexes  \n$$\n200 + 200 = 400 \\text{ apartments}\n$$\n\n### Step 2: Third complex is 60% bigger than the other two combined  \n$$\n60\\% \\text{ of } 400 = 0.6 \\times 400 = 240\n$$\n$$\n\\text{Third complex} = 400 + 240 = 640 \\text{ apartments}\n$$\n\n### Step 3: Total apartments across all complexes  \n$$\n400 + 640 = 1040 \\text{ apartments}\n$$\n\n### Step 4: He collects garbage 3 times a week from each place  \n$$\n1040 \\text{ apartments} \\times 3 = 3120 \\text{ collections per week}\n$$\n\n### Step 5: He gets paid $0.40 per collection  \n$$\n3120"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's break this down step by step.\n\n### Step 1: Probability of rolling a number greater than 3\nA six-sided die has numbers: 1, 2, 3, 4, 5, 6.\n\nNumbers greater than 3 are: 4, 5, 6 \u2192 3 outcomes.\n\nSo, the probability is:\n$$\nP(\\text{>3}) = \\frac{3}{6} = \\frac{1}{2} = 0.5\n$$\n\n### Step 2: Probability of rolling two even numbers in a row\nEven numbers on a die: 2, 4, 6 \u2192 3 outcomes.\n\nProbability of rolling an even number on one roll:\n$$\nP(\\text{even}) = \\frac{3}{6} = \\frac{1}{2}\n$$\n\nProbability of rolling two even numbers in a row:\n$$\nP(\\text{even, even}) = \\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4} = 0.25\n$$\n\n### Step 3: Difference in probability\n$$\n\\text{Difference} = 0.5 - 0"
+      },
+      {
+        "cat": "Math",
+        "gen": "Russell orders 4 packs of bagels, each containing 9 bagels.  \nTotal number of bagels = $ 4 \\times 9 = 36 $ bagels.\n\nEach pack costs $10.00, so total cost before discount = $ 4 \\times 10 = 40 $ dollars.\n\nWith a 10% discount:  \nDiscount = $ 10\\% \\times 40 = 4 $ dollars  \nTotal cost after discount = $ 40 - 4 = 36 $ dollars\n\nCost per bagel = $ \\frac{36}{36} = 1 $ dollar\n\n**Answer: 1**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let the length of the shorter piece be $ x $ feet.  \nThen the longer piece is $ 4x $ feet.  \n\nThe total length of the board is:\n\n$$\nx + 4x = 40\n$$\n\n$$\n5x = 40\n$$\n\n$$\nx = 8\n$$\n\nSo the longer piece is:\n\n$$\n4x = 4 \\times 8 = \\boxed{32}\n$$"
+      },
+      {
+        "cat": "Math",
+        "gen": "Imma feeds her 3 cats twice a day, using 60 grams of food each time.  \nTotal food per day = 60 grams \u00d7 2 = 120 grams per day.  \nNumber of days 720 grams will last = 720 \u00f7 120 = **6**.  \n\n**Answer: 6**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Nissa hires 60 elves.  \n- A third quit: $ \\frac{1}{3} \\times 60 = 20 $ elves quit.  \n- Remaining elves: $ 60 - 20 = 40 $  \n- Then 10 more quit: $ 40 - 10 = 30 $  \n\n**Answer: 30**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Adam bought:\n- 7 candies of type A at $0.5 each:  \n  $ 7 \\times 0.5 = 3.5 $ dollars  \n- 10 candies of type B at $0.75 each:  \n  $ 10 \\times 0.75 = 7.5 $ dollars  \n\nTotal cost:  \n$ 3.5 + 7.5 = 11 $ dollars  \n\nHe paid $15, so his change is:  \n$ 15 - 11 = 4 $ dollars  \n\n**Answer: 4**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Elvis drives west for 5 hours at 18 mph:  \nDistance west = $ 5 \\times 18 = 90 $ miles.\n\nThen he drives east for 8 hours at 18 mph:  \nDistance east = $ 8 \\times 18 = 144 $ miles.\n\nNet distance from home = $ 144 - 90 = 54 $ miles.\n\n**Answer: 54**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Cameron arrives at **5 pm** and leaves at **10 am the next day**, which is a total of **17 hours**.\n\nHe chooses the **12-hour stay** option for the first 12 hours, and then pays **70 pesos per additional hour** for the remaining **5 hours**.\n\n### Cost with additional hours:\n- 12-hour stay: **1000 pesos**\n- Additional 5 hours: **5 \u00d7 70 = 350 pesos**\n- **Total cost = 1000 + 350 = 1350 pesos**\n\n### Cost for 24-hour stay:\n- **1600 pesos**\n\n### Savings:\n- **1600 - 1350 = 250 pesos**\n\n**Answer: 250**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Angela needs to have 6 mirrors, 2 chandeliers, and 20 pictures installed. The firm's base installation includes:\n\n- 4 mirrors  \n- 2 shelves  \n- 1 chandelier  \n- 10 pictures  \n\nSo, the base installation cost of **$129.00** includes:\n\n- 4 mirrors  \n- 1 chandelier  \n- 10 pictures  \n\nAngela has:\n\n- 6 mirrors \u2192 2 extra mirrors  \n- 2 chandeliers \u2192 1 extra chandelier  \n- 20 pictures \u2192 10 extra pictures  \n\nTotal extra items:  \n- 2 mirrors  \n- 1 chandelier  \n- 10 pictures  \n\nTotal extra items = 13 items  \nCost per extra item = $15.00  \n\nExtra cost = 13 \u00d7 $15.00 = **$195.00**\n\nTotal cost = Base cost + Extra cost  \n= $129.00 + $195.00 = **$324.00**\n\n**Answer: 324**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Herb's house is worth $76,000.  \nJuan's house is 30% less expensive, so it is 70% of Herb's house value:\n\n$$\n0.70 \\times 76,000 = 53,200\n$$\n\nCombined value of both houses:\n\n$$\n76,000 + 53,200 = 129,200\n$$\n\n**Final answer: 129200**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Mike has 600 movies.\n\n- **Series movies**:  \n  A third of 600 = $ \\frac{1}{3} \\times 600 = 200 $ movies.  \n  These cost $6 each, so total cost = $ 200 \\times 6 = 1200 $.\n\n- **Remaining movies**:  \n  $ 600 - 200 = 400 $ movies left.\n\n- **Older movies (40% of remaining)**:  \n  $ 0.4 \\times 400 = 160 $ movies.  \n  These cost $5 each, so total cost = $ 160 \\times 5 = 800 $.\n\n- **Normal movies (remaining 60%)**:  \n  $ 400 - 160 = 240 $ movies.  \n  These cost $10 each, so total cost = $ 240 \\times 10 = 2400 $.\n\n**Total cost** = $ 1200 + 800 + 2400 = 4400 $.\n\n**Answer"
+      },
+      {
+        "cat": "Math",
+        "gen": "James needs to buy enough crepe paper to cover the **perimeter** of the rectangular fence.\n\nThe formula for the perimeter of a rectangle is:  \n$$\nP = 2 \\times (\\text{length} + \\text{width})\n$$\n\nGiven:\n- Length = 20 feet  \n- Width = 15 feet\n\n$$\nP = 2 \\times (20 + 15) = 2 \\times 35 = 70\n$$\n\n**Answer: 70**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Mark buys 12 cars, each selling for $20,000.  \nTotal cost of cars:  \n$$ 12 \\times 20,000 = 240,000 $$\n\nHe pays 10% tax on the total cost:  \n$$ 0.10 \\times 240,000 = 24,000 $$\n\nHe also pays $1,000 registration per car:  \n$$ 12 \\times 1,000 = 12,000 $$\n\nTotal cost:  \n$$ 240,000 + 24,000 + 12,000 = 276,000 $$\n\n**Answer: 276000**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's break it down step by step:\n\n1. **Total people**: 90  \n2. **Group size**: 9 people per group  \n3. **Number of groups**:  \n   $$\n   \\frac{90}{9} = 10 \\text{ groups}\n   $$\n\n4. **Fraction of groups that brought seashells**:  \n   $$\n   \\frac{3}{5} \\text{ of 10 groups} = \\frac{3}{5} \\times 10 = 6 \\text{ groups}\n   $$\n\n5. **Each of these 6 groups had 9 members, and each member brought 2 seashells**:  \n   $$\n   6 \\text{ groups} \\times 9 \\text{ members/group} \\times 2 \\text{ seashells/member} = 108 \\text{ seashells}\n   $$\n\n**Final Answer**: $\\boxed{108}$"
+      },
+      {
+        "cat": "Math",
+        "gen": "The cost of the foot-long fish sub is $40.  \nThe six-inch cold-cut combo sub costs **three times** as much:  \n$ 3 \\times 40 = 120 $\n\nTotal cost for lunch:  \n$ 40 + 120 = 160 $\n\n**Final answer: 160**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Johnny started with $20 and added $10, so he had:\n\n$$\n20 + 10 = 30\n$$\n\nThis amount tripled in a year:\n\n$$\n30 \\times 3 = 90\n$$\n\n**Final answer:** 90"
+      },
+      {
+        "cat": "Math",
+        "gen": "The winner got $ \\frac{3}{4} $ of the votes, and the total number of students who voted is 80.\n\nVotes for the winner:  \n$$\n\\frac{3}{4} \\times 80 = 60\n$$\n\nVotes for the loser:  \n$$\n80 - 60 = 20\n$$\n\n**Answer: 20**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Helen paid:\n\n- For the hotel: $ 3 \\times 80 = 240 $\n- For the bus: $ 7 \\times (0.10 \\times 80) = 7 \\times 8 = 56 $\n\nTotal cost: $ 240 + 56 = 296 $\n\n**Answer: 296**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's solve step by step:\n\n1. **Price of diamond jewel** = $2000  \n2. **Price of gold jewel** = $ \\frac{4}{5} \\times $2000 = $1600  \n3. **Price of silver jewel** = $1600 - $400 = $1200  \n\n**Total price for all three jewels** = $2000 + $1600 + $1200 = **$4800**\n\n**Answer: 4800**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Nani is 8 years old.  \nHis brother is twice his age: $ 2 \\times 8 = 16 $ years old.  \nNani's sister is 25% younger than him:  \n$ 25\\% $ of 8 is $ 0.25 \\times 8 = 2 $, so the sister is $ 8 - 2 = 6 $ years old.  \n\nTotal age = $ 8 + 16 + 6 = 30 $.\n\n**Answer: 30**"
+      },
+      {
+        "cat": "Math",
+        "gen": "The candle burns from 1:00 PM to 5:00 PM, which is a total of:\n\n$$\n5 - 1 = 4 \\text{ hours}\n$$\n\nIt melts by 2 cm every hour, so in 4 hours it melts:\n\n$$\n4 \\times 2 = 8 \\text{ cm}\n$$\n\n**Answer:** 8"
+      },
+      {
+        "cat": "Math",
+        "gen": "Bob has 10 raised beds, each with dimensions 2 ft \u00d7 8 ft \u00d7 2 ft.  \nVolume of one bed = $2 \\times 8 \\times 2 = 32$ cubic feet.  \nTotal volume for 10 beds = $10 \\times 32 = 320$ cubic feet.  \n\nEach bag holds 2 cubic feet, so number of bags needed = $320 \\div 2 = 160$.  \n\nCost per bag = $12, so total cost = $160 \\times 12 = 1920$.  \n\n**Answer: 1920**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's define the variables:\n\n- Let $ r $ be the number of **red** balloons.\n- Let $ y $ be the number of **yellow** balloons.\n\nWe are given:\n\n- Each red balloon was hit with **2** pieces of bologna.\n- Each yellow balloon was hit with **3** pieces of bologna.\n- Total bologna thrown: **58**\n- Number of red balloons: **20**\n\nSo, the total bologna thrown is:\n\n$$\n2r + 3y = 58\n$$\n\nSubstitute $ r = 20 $:\n\n$$\n2(20) + 3y = 58 \\\\\n40 + 3y = 58 \\\\\n3y = 18 \\\\\ny = 6\n$$\n\n### Final Answer: **6**"
+      },
+      {
+        "cat": "ARC",
+        "gen": "None of the options directly describe the energy conversion in regenerative braking, but the closest and most accurate choice is:\n\n**A) kinetic energy converted to potential energy**\n\nHowever, in regenerative braking, **kinetic energy** (from the moving vehicle) is converted into **electrical energy** (which is stored in"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) clay"
+      },
+      {
+        "cat": "ARC",
+        "gen": "The correct answer is **D) water bath**.\n\nWhen the hot solution is transferred to the cool water bath, heat is transferred from the solution (which is hot) to the water bath (which is cool). This means the **water bath** experiences an **increase in heat energy** as it absorbs the heat from"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) 3%"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) They are different substances."
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) Rain gauge"
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) mass"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) energy from the Sun"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) a bird flying south for the winter"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D"
+      },
+      {
+        "cat": "ARC",
+        "gen": "B"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) parent isotopes"
+      },
+      {
+        "cat": "ARC",
+        "gen": "The correct answer is **A) calcium (Ca)**.\n\n**Explanation:**\n\nMagnesium (Mg) is an alkaline earth metal located in Group 2 of the periodic table. Elements in the same group have similar chemical properties because they have the same number of valence electrons.\n\n- **Calcium (Ca"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) decrease"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) wheel and axle"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) ozone."
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) month."
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) Dinosaurs lived on Earth before the mammals."
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) propulsion"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) mushrooms and bacteria"
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) weight."
+      },
+      {
+        "cat": "ARC",
+        "gen": "The correct answer is **C) Fe and O**.\n\nIron oxide is a compound composed of **iron (Fe)** and **oxygen (O)**. The chemical symbol for iron is **Fe**, and for oxygen is **O**."
+      },
+      {
+        "cat": "ARC",
+        "gen": "D"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) take in nutrients."
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) smaller"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) leaf"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) hand lens"
+      },
+      {
+        "cat": "ARC",
+        "gen": "The correct answer is **C) boiling points**.\n\nSalt and water can be separated by **distillation**, which relies on the difference in **boiling points** between the two substances. Water has a lower boiling point (100\u00b0C) than salt (which does not boil at a defined temperature as it is"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) increasing the supply of fish with the use of fish farms"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) rock containing fossilized seashells found on a mountaintop"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) hand lens"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) a wedge"
+      },
+      {
+        "cat": "ARC",
+        "gen": "The correct answer is **A) meter stick, microscope, and test tubes**.\n\nThese items are commonly used in a biochemistry unit for measuring, observing, and conducting experiments with solutions and samples. \n\n- A **meter stick** is used for measuring lengths.\n- A **microscope** is used to observe microscopic"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) friction"
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) helium."
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) flashlights and extra batteries"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) a major earthquake happening in a mountain range"
+      },
+      {
+        "cat": "ARC",
+        "gen": "**C) It was converted to thermal energy.**"
+      },
+      {
+        "cat": "ARC",
+        "gen": "The correct answer is **B) They are composed mostly of ice.**"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) nonrenewable resources"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) remove his number from the class result"
+      },
+      {
+        "cat": "ARC",
+        "gen": "None of the options are best seen through a telescope, but if we consider the context of what a telescope is designed to observe:\n\n- **A) a moon** \u2013 A moon is a celestial body and can be observed with a telescope.\n- **B) a cell** \u2013 A cell is too small to be seen"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) Friction from the ground"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) Organize a river cleanup program."
+      },
+      {
+        "cat": "ARC",
+        "gen": "A\n\nA cross between a homozygous dominant tall plant (TT) and a homozygous recessive short plant (tt) will result in all offspring being heterozygous (Tt), which expresses the dominant tall phenotype. Therefore, 100% of the offspring will be tall."
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) melting iron ore."
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) They are both waves."
       }
     ],
     "Sup-MeanDiff": [
       {
         "cat": "Math",
-        "gen": "408"
+        "gen": "Let the ages of Darrell and Allen be $7x$ and $11x$ respectively, since their ages are in the ratio 7:11.\n\nTheir total age is:\n\n$$\n7x + 11x = 162\n$$\n\n$$\n18x = 162\n$$\n\n$$\nx = 9\n$$\n\nSo, Allen's current age is:\n\n$$\n11x = 11 \\times 9 = 99\n$$\n\nAllen's age 10 years from now is:\n\n$$\n99 + 10 = \\boxed{109}\n$$"
       },
       {
         "cat": "Math",
-        "gen": "Subtract 7 from both sides:  \n3x = 15  \n\nDivide by 3:  \nx = 5"
+        "gen": "We are given a system of exchanges between stickers and buttons. Let's break it down step by step.\n\n---\n\n### **Initial Stickers:**\n- **Small stickers:** 30\n- **Large stickers:** 40\n\n---\n\n### **Step 1: Trade 90% of small stickers for large buttons**\n\n- 90% of 30 small stickers = $ 0.9 \\times 30 = 27 $ small stickers\n- Each small sticker is worth **1 small button**, so:\n  - 27 small stickers = **27 small buttons**\n- But the question says she **trades** them for **large buttons**.\n- A **large button** is worth **3 small stickers**, so:\n  - 27 small stickers = $ \\frac{27}{3} = 9 $ large buttons\n\nSo, after this trade:\n- **Small stickers left:** $ 30 - 27 = 3 $\n- **Large buttons gained:** 9\n- **Large stickers still:** 40\n\n---\n\n### **Step 2: Trade 50% of large stickers for large buttons**\n\n- 50% of 40 large stickers = $ 0"
       },
       {
-        "cat": "Code",
-        "gen": "return s[::-1]"
+        "cat": "Math",
+        "gen": "We are given:\n\n- Indras has **6** letters.\n- Her sister's name has **4 more letters than half** of the letters in Indras' name.\n\nFirst, find half of 6:  \n$ \\frac{6}{2} = 3 $\n\nThen add 4:  \n$ 3 + 4 = 7 $\n\nSo, the sister's name has **7** letters.\n\nTotal letters in both names:  \n$ 6 + 7 = 13 $\n\n**Answer: 13**"
       },
       {
-        "cat": "Code",
-        "gen": "It returns `4`."
+        "cat": "Math",
+        "gen": "We are given the following information:\n\n- Bethany can run **10 laps** in one hour.\n- Trey can run **4 more laps** than Bethany \u2192 $10 + 4 = 14$ laps.\n- Shaelyn can run **half as many laps** as Trey \u2192 $14 \\div 2 = 7$ laps.\n- Quinn can run **2 fewer laps** than Shaelyn \u2192 $7 - 2 = 5$ laps.\n\nNow, we find how many **more laps** Bethany can run compared to Quinn:\n\n$$\n10 - 5 = \\boxed{5}\n$$\n\n**Answer: 5**"
       },
       {
-        "cat": "Summ",
-        "gen": "The cat sat on the warm windowsill, watching the rain fall outside."
+        "cat": "Math",
+        "gen": "We are given the following:\n\n- **First street**: 5 children.\n- **Second street**: Each child is joined by another child \u2192 5 \u00d7 2 = 10 children.\n- **Third street**: Each child is joined by 2 children \u2192 10 \u00d7 3 = 30 children.\n- **Then**: The original 5 children leave.\n\nSo, the total number of children following the truck is:\n\n$$\n30 \\text{ (after third street)} - 5 \\text{ (original children who left)} = \\boxed{25}\n$$\n\n**Answer: 25**"
       },
       {
-        "cat": "Summ",
-        "gen": "I would appreciate it if you could send me the file at your earliest convenience."
+        "cat": "Math",
+        "gen": "We are given:\n\n- Kim usually sleeps from **10 p.m. to 6 a.m.**, which is **8 hours = 480 minutes**.\n- On this day, she **woke up 5 minutes earlier than usual**, so she **woke up at 5:55 a.m.** instead of 6 a.m.\n- She **sleepwalked from 2:15 a.m. to 2:38 a.m.**, which is **23 minutes**.\n- During that time, she was **not sleeping** on her bed.\n\nWe are to find how many **minutes she slept on her bed** that day.\n\n---\n\n### Step-by-step:\n\n1. **Usual sleep time**: 10 p.m. to 6 a.m. = **480 minutes**.\n2. **She woke up 5 minutes earlier**: 6 a.m. - 5 minutes = **5:55 a.m.**\n3. **She slept from 10 p.m. to 5:55 a.m.**  \n   - From 10 p.m. to 6 a.m. is 8 hours = 480 minutes.\n   - From 6"
+      },
+      {
+        "cat": "Math",
+        "gen": "We'll track the number of bananas step by step:\n\n1. **Start**: Gunther had **48** bananas.\n2. **Arnold steals half**:  \n   $ 48 \\div 2 = 24 $ stolen, so **24** bananas left.\n3. **Gunther adds 25**:  \n   $ 24 + 25 = 49 $ bananas.\n4. **Arnold steals 12**:  \n   $ 49 - 12 = 37 $ bananas.\n5. **Gunther adds 6**:  \n   $ 37 + 6 = 43 $ bananas.\n\n**Final answer: 43**."
+      },
+      {
+        "cat": "Math",
+        "gen": "We are told:\n\n- Jonathan has **2/3 as many measuring spoons as measuring cups**.\n- He has **two dozen cups**, which is $ 2 \\times 12 = 24 $ cups.\n- He gives **6 measuring spoons** to Pedro.\n- We are to find the **total number of utensils** (measuring cups + measuring spoons) **remaining**.\n\n---\n\n### Step 1: Find the number of measuring spoons\nHe has $ \\frac{2}{3} $ as many measuring spoons as measuring cups:\n\n$$\n\\text{Measuring spoons} = \\frac{2}{3} \\times 24 = 16\n$$\n\n---\n\n### Step 2: Subtract the spoons given to Pedro\n$$\n\\text{Remaining spoons} = 16 - 6 = 10\n$$\n\n---\n\n### Step 3: Total utensils remaining\n$$\n\\text{Total utensils} = \\text{Measuring cups} + \\text{Remaining spoons} = 24 + 10 = \\boxed{34}\n$$\n\n**Answer: 34**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are told:\n\n- The cat is **5 times faster** than the turtle.\n- The cat runs at **15 feet/second**.\n- We need to find how far the **turtle** can crawl in **40 seconds**.\n\n### Step 1: Find the turtle's speed\nIf the cat is 5 times faster, then the turtle's speed is:\n\n$$\n\\text{Turtle's speed} = \\frac{15}{5} = 3 \\text{ feet/second}\n$$\n\n### Step 2: Find the distance the turtle crawls in 40 seconds\n$$\n\\text{Distance} = \\text{Speed} \\times \\text{Time} = 3 \\times 40 = 120 \\text{ feet}\n$$\n\n### Final Answer:\n**120**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's define the number of flights the **first plane** makes in one day as $ x $.\n\n### Step 1: Understand the distribution of the first plane's flights\n- The first plane goes to **Greece** for $ \\frac{3}{4}x $ flights.\n- The remaining flights are $ x - \\frac{3}{4}x = \\frac{1}{4}x $.\n- These remaining flights are **split equally** between **France** and **Germany**, so:\n  - Flights to **France** = $ \\frac{1}{8}x $\n  - Flights to **Germany** = $ \\frac{1}{8}x $\n\n### Step 2: Information about the second plane\n- The second plane flies **only to Poland**.\n- It makes **44 trips** per day.\n- These 44 trips are **half** the number of trips the first plane makes:\n  $$\n  \\frac{1}{2}x = 44 \\Rightarrow x = 88\n  $$\n\n### Step 3: Find the number of flights to France\nFrom earlier:\n- Flights to France = $ \\frac{1}{8}x = \\frac"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given the following:\n\n- **Red balloons**: 25  \n- **Green balloons**: 7  \n- **Yellow balloons**: 12  \n\n### Step 1: Red Balloons\n- 40% of red balloons burst:  \n  $ 0.40 \\times 25 = 10 $  \n  Remaining red balloons:  \n  $ 25 - 10 = 15 $\n\n### Step 2: Yellow Balloons\n- Sally released half of the yellow balloons:  \n  $ \\frac{1}{2} \\times 12 = 6 $  \n  Remaining yellow balloons:  \n  $ 12 - 6 = 6 $\n\n### Step 3: Blue Balloons\n- 8 blue balloons are caught in a tree.  \n- Sally adds 75% of them:  \n  $ 0.75 \\times 8 = 6 $  \n  So, she adds 6 blue balloons.\n\n### Step 4: Total Balloons Carried into School\n- Red: 15  \n- Green: 7  \n- Yellow: 6  \n- Blue: 6  \n\n**Total** = $ 15 +"
+      },
+      {
+        "cat": "Math",
+        "gen": "Kira bought 3 + 5 + 6 = 14 pieces of fruit.  \nLola ate 2 pieces.  \n14 - 2 = 12.  \n\nFinal answer: **12**."
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- **Orange drink**: 10 liters, 2/3 water  \n- **Pineapple drink**: 15 liters, 3/5 water  \n- **Spill**: 1 liter of orange drink  \n- **Final volume**: 24 liters (after spill)\n\n---\n\n### Step 1: Calculate water in orange drink before spill\n\n$$\n\\text{Water in orange drink} = \\frac{2}{3} \\times 10 = \\frac{20}{3} \\approx 6.6667 \\text{ liters}\n$$\n\nAfter spilling 1 liter of orange drink, the remaining orange drink is:\n\n$$\n10 - 1 = 9 \\text{ liters}\n$$\n\nSo, the remaining water in orange drink is:\n\n$$\n\\frac{2}{3} \\times 9 = 6 \\text{ liters}\n$$\n\n---\n\n### Step 2: Calculate water in pineapple drink\n\n$$\n\\text{Water in pineapple drink} = \\frac{3}{5} \\times 15 = 9 \\text{ liters}\n$$\n\n---\n\n### Step 3: Total water in final mixture\n\n$$\n\\text{Total water}"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- On **Saturday**, they watch **4 movies**.\n- On **Sunday**, they watch **half** the number of movies as on Saturday, so:  \n  $ \\frac{4}{2} = 2 $ movies on Sunday.\n- Total per weekend: $ 4 + 2 = 6 $ movies.\n- Over **4 weeks**, they watch:  \n  $ 6 \\times 4 = 24 $ movies.\n\n**Answer: 24**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- **First test**: 75 questions, completed at 5 questions per hour, with **8 hours**.\n- **Second test**: 100 questions, completed at 5 questions per hour, with **6 hours**.\n\n### Step 1: Calculate how many questions Mark completed on each test.\n\n**First test:**\n- Rate = 5 questions/hour\n- Time = 8 hours\n- Questions completed = $ 5 \\times 8 = 40 $\n\n**Second test:**\n- Rate = 5 questions/hour\n- Time = 6 hours\n- Questions completed = $ 5 \\times 6 = 30 $\n\n### Step 2: Total questions completed = $ 40 + 30 = 70 $\n\n### Step 3: Total questions = $ 75 + 100 = 175 $\n\n### Step 4: Questions left incomplete = $ 175 - 70 = 105 $\n\n**Answer: 105**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are told:\n\n- Lily made **50 friends**.\n- Amy made **20 more friends** than Lily.\n\nSo, Amy made:  \n$ 50 + 20 = 70 $ friends.\n\nTogether, Lily and Amy have:  \n$ 50 + 70 = 120 $ friends.\n\n**Answer: 120**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Total oranges = 25  \n- 1 is bad  \n- 20% are unripe  \n- 2 are sour  \n- The rest are good  \n\n### Step 1: Find the number of unripe oranges  \n20% of 25 = $ 0.20 \\times 25 = 5 $ unripe oranges.\n\n### Step 2: Count the bad, unripe, and sour oranges  \n- Bad: 1  \n- Unripe: 5  \n- Sour: 2  \n\nTotal non-good oranges = $ 1 + 5 + 2 = 8 $\n\n### Step 3: Subtract from total to find good oranges  \nGood oranges = $ 25 - 8 = 17 $\n\n### \u2705 Final Answer: **17**"
+      },
+      {
+        "cat": "Math",
+        "gen": "The cost of 6 erasers is $6 \\times 2 = 12$.  \nThe cost of 8 pencils is $8 \\times 3 = 24$.  \nTotal cost is $12 + 24 = 36$.  \n\n**Answer: 36**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Tyrion changes his face mask 2 times every time he goes out.  \nHe goes out 3 times a day.  \nSo, per day, he uses:  \n$ 2 \\times 3 = 6 $ face masks.  \n\nOver 2 days:  \n$ 6 \\times 2 = 12 $ face masks.  \n\n**Answer: 12**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Snowflake stamps: 16  \n- Truck stamps: 3 more than snowflake stamps  \n- Rose stamps: 9 fewer than truck stamps  \n\n### Step-by-step:\n\n1. **Truck stamps** = 16 + 3 = **19**  \n2. **Rose stamps** = 19 - 9 = **10**  \n3. **Total stamps** = 16 (snowflake) + 19 (truck) + 10 (rose) = **45**\n\n### Final Answer: **45**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are told:\n\n- Katelyn initially saw **50 fairies**.\n- Then, **half as many** fairies (i.e., 25) came from the east.\n- Then, **30 fairies flew away**.\n\nSo, the total number of fairies remaining is:\n\n$$\n50 + 25 - 30 = 45\n$$\n\n**Answer: 45**"
+      },
+      {
+        "cat": "Math",
+        "gen": "First, convert 4 feet to inches:  \n4 feet \u00d7 12 inches/foot = 48 inches.\n\nNow divide by the length of each piece:  \n48 inches \u00f7 6 inches/piece = 8 pieces.\n\n**Answer: 8**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Total rows = 4  \n- Seats per row = 18  \n- Total seats = $ 4 \\times 18 = 72 $  \n- Administrators occupy $ \\frac{1}{4} $ of the seats:  \n  $$\n  \\frac{1}{4} \\times 72 = 18 \\text{ seats}\n  $$  \n- Remaining seats = $ 72 - 18 = 54 $  \n- Parents occupy $ \\frac{1}{3} $ of the remaining seats:  \n  $$\n  \\frac{1}{3} \\times 54 = 18 \\text{ seats}\n  $$  \n- Remaining seats for students = $ 54 - 18 = 36 $\n\n**Answer:** $ \\boxed{36} $"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's define the variables:\n\n- Let the cost of **one carrot** be $ x $.\n- The **salad** costs $6.\n- The **yogurt** is half the price of the salad, so it costs $ \\frac{6}{2} = 3 $.\n\nEllen buys:\n- 2 carrots \u2192 $ 2x $\n- 1 salad \u2192 $ 6 $\n- 1 yogurt \u2192 $ 3 $\n\nTotal cost per day:  \n$$\n2x + 6 + 3 = 11\n$$\n\nSolve for $ x $:\n\n$$\n2x + 9 = 11 \\\\\n2x = 2 \\\\\nx = 1\n$$\n\n**Answer: 1**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's break it down step by step:\n\n- Sara scored **8** points.\n- After scoring **14** points, Erin now has **three times more** points than Sara.\n\nSo, after scoring 14 points, Erin's total is:\n\n$$\n3 \\times 8 = 24 \\text{ points}\n$$\n\nThis means Erin had:\n\n$$\n24 - 14 = 10 \\text{ points before scoring the additional 14}\n$$\n\n**Answer: 10**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We calculate the total cost step by step:\n\n- Aquarium: $10.00  \n- Rocks: 2 \u00d7 $2.50 = $5.00  \n- Coral: 3 \u00d7 $2.00 = $6.00  \n- Fish: 20 \u00d7 $0.50 = $10.00  \n- Fish food: $2.00  \n\nTotal = $10.00 + $5.00 + $6.00 + $10.00 + $2.00 = **$33.00**\n\n**Answer: 33**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- 2 complexes with **200 apartments each**.\n- The **third complex** is **60% bigger** than the other two combined.\n- He collects garbage **3 times a week** from each complex.\n- He is paid **$0.40 per collection per apartment**.\n\n---\n\n### Step 1: Total apartments in first two complexes\n$$\n200 + 200 = 400 \\text{ apartments}\n$$\n\n### Step 2: Third complex is 60% bigger than the other two combined\n$$\n\\text{Third complex} = 400 + (0.6 \\times 400) = 400 + 240 = 640 \\text{ apartments}\n$$\n\n### Step 3: Total apartments across all three complexes\n$$\n400 + 640 = 1040 \\text{ apartments}\n$$\n\n### Step 4: Total collections per week\n$$\n1040 \\text{ apartments} \\times 3 \\text{ collections per apartment} = 3120 \\text{ collections}\n$$\n\n### Step 5: Total earnings per week"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's break this down step by step.\n\n### Step 1: Probability of rolling a number greater than 3\nA six-sided die has numbers: 1, 2, 3, 4, 5, 6.\n\nNumbers greater than 3 are: 4, 5, 6 \u2192 3 outcomes.\n\nSo, the probability is:\n\n$$\nP(\\text{>3}) = \\frac{3}{6} = \\frac{1}{2} = 0.5\n$$\n\n### Step 2: Probability of rolling two even numbers in a row\nEven numbers on a die: 2, 4, 6 \u2192 3 outcomes.\n\nProbability of rolling an even number on one roll:  \n$$\nP(\\text{even}) = \\frac{3}{6} = \\frac{1}{2}\n$$\n\nSince the rolls are independent, the probability of rolling two even numbers in a row is:\n\n$$\nP(\\text{even, even}) = \\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4} = 0.25\n$$\n\n### Step 3: Difference in probability\n$$\n\\text{Difference"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Each pack costs **$10.00** and contains **9 bagels**.\n- Ordering **4 packs** gives a **10% discount**.\n- We are to find the **cost per single bagel** after ordering 4 packs.\n\n---\n\n### Step 1: Total cost before discount\n$$\n4 \\text{ packs} \\times \\$10.00 = \\$40.00\n$$\n\n### Step 2: Apply 10% discount\n$$\n10\\% \\text{ of } \\$40.00 = 0.10 \\times 40 = \\$4.00\n$$\n$$\n\\text{Discounted total} = \\$40.00 - \\$4.00 = \\$36.00\n$$\n\n### Step 3: Total number of bagels\n$$\n4 \\text{ packs} \\times 9 \\text{ bagels/pack} = 36 \\text{ bagels}\n$$\n\n### Step 4: Cost per bagel\n$$\n\\frac{\\$36.00}{36 \\text{ bagels}} = \\$1.00 \\"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let the length of the shorter piece be $ x $ feet.  \nThen the longer piece is $ 4x $ feet.\n\nThe total length of the board is:\n\n$$\nx + 4x = 40\n$$\n\n$$\n5x = 40\n$$\n\n$$\nx = 8\n$$\n\nSo the longer piece is:\n\n$$\n4x = 4 \\times 8 = \\boxed{32}\n$$"
+      },
+      {
+        "cat": "Math",
+        "gen": "To find how many days 720 grams of cat food will last:\n\n- Daily food consumption = 3 cats \u00d7 2 times/day \u00d7 60 grams = 360 grams/day  \n- Total food = 720 grams  \n- Days = 720 \u00f7 360 = **2**\n\n**Answer: 2**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We start with 60 elves.\n\n- A third of the elves quit:  \n  $ \\frac{1}{3} \\times 60 = 20 $ elves quit.\n\n- Remaining elves:  \n  $ 60 - 20 = 40 $\n\n- Then 10 more elves quit:  \n  $ 40 - 10 = 30 $\n\n**Final answer: 30**"
+      },
+      {
+        "cat": "Math",
+        "gen": "To find the change Adam received, we calculate the total cost of the candies and subtract it from the $15 he paid.\n\n- Cost of 7 candies of type A:  \n  $ 7 \\times 0.5 = 3.5 $\n\n- Cost of 10 candies of type B:  \n  $ 10 \\times 0.75 = 7.5 $\n\n- Total cost:  \n  $ 3.5 + 7.5 = 11 $\n\n- Change received:  \n  $ 15 - 11 = 4 $\n\n**Answer: 4**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Elvis drives **west** for **5 hours** at **18 mph**.\n- Then he drives **east** for **8 hours** at **18 mph**.\n- We are to find how far he is from his house.\n\n---\n\n### Step 1: Calculate distance traveled west\n$$\n\\text{Distance} = \\text{speed} \\times \\text{time} = 18 \\times 5 = 90 \\text{ miles}\n$$\n\n### Step 2: Calculate distance traveled east\n$$\n\\text{Distance} = 18 \\times 8 = 144 \\text{ miles}\n$$\n\n### Step 3: Determine net displacement\nSince he first went **west** (negative direction) and then **east** (positive direction), we subtract the westward distance from the eastward distance:\n\n$$\n\\text{Net displacement} = 144 - 90 = 54 \\text{ miles east}\n$$\n\n---\n\n### \u2705 Final Answer:\n$$\n\\boxed{54}\n$$"
+      },
+      {
+        "cat": "Math",
+        "gen": "To determine how much Cameron would save, we need to compare the cost of:\n\n1. **Paying for a 24-hour stay** (1600 pesos), and  \n2. **Paying for a 12-hour stay plus additional hours** at 70 pesos per hour.\n\n---\n\n### Step 1: Calculate total time of stay\n- Cameron arrives at **5 pm** and leaves at **10 am the next day**.\n- From **5 pm to 10 pm** is **5 hours**.\n- From **10 pm to 10 am** is **12 hours**.\n- **Total stay = 5 + 12 = 17 hours**\n\n---\n\n### Step 2: Cost of 24-hour stay\n- **1600 pesos**\n\n---\n\n### Step 3: Cost of 12-hour stay + additional hours\n- **12-hour stay = 1000 pesos**\n- **Additional hours = 17 - 12 = 5 hours**\n- **Cost of additional hours = 5 \u00d7 70 = 350 pesos**\n- **Total cost = 1000 + 350 = 13"
+      },
+      {
+        "cat": "Math",
+        "gen": "To calculate the total cost for Angela:\n\n1. **Base installation cost**: $129.00  \n   This includes:  \n   - 4 mirrors  \n   - 2 shelves  \n   - 1 chandelier  \n   - 10 pictures  \n\n2. **Angela's requirements**:  \n   - 6 mirrors  \n   - 2 chandeliers  \n   - 20 pictures  \n\n3. **Items included in base cost**:  \n   - Mirrors: 4 (Angela has 6 \u2192 2 extra)  \n   - Chandeliers: 1 (Angela has 2 \u2192 1 extra)  \n   - Pictures: 10 (Angela has 20 \u2192 10 extra)  \n\n4. **Extra items to install**:  \n   - Mirrors: 2  \n   - Chandeliers: 1  \n   - Pictures: 10  \n   - Total extra items: 13  \n\n5. **Cost for extra items**:  \n   $15.00 \u00d7 13 = $195.00  \n\n6. **Total cost**:  \n   $129.00 + $195.00 = **$324"
+      },
+      {
+        "cat": "Math",
+        "gen": "To find the value of the two houses combined:\n\n1. Herb's house is worth **$76,000**.\n2. Juan's house is **30% less expensive**, so it is **70% of Herb's house**.\n\n$$\n\\text{Juan's house} = 0.70 \\times 76,000 = 53,200\n$$\n\n$$\n\\text{Combined value} = 76,000 + 53,200 = \\boxed{129200}\n$$\n\n**Final answer: 129200**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Total movies: **600**\n- **1/3** of the movies are in series:  \n  $ \\frac{1}{3} \\times 600 = 200 $ movies  \n  Cost per series: **$6** (instead of $10)\n\n- Remaining movies:  \n  $ 600 - 200 = 400 $ movies\n\n- **40%** of the remaining are older movies:  \n  $ 0.4 \\times 400 = 160 $ movies  \n  Cost per older movie: **$5**\n\n- Remaining movies (non-series, non-older):  \n  $ 400 - 160 = 240 $ movies  \n  Cost per normal movie: **$10**\n\nNow calculate total cost:\n\n- Series: $ 200 \\times 6 = 1200 $\n- Older movies: $ 160 \\times 5 = 800 $\n- Normal movies: $ 240 \\times 10 = 2400 $\n\n**Total cost = 1200 + 800 +"
+      },
+      {
+        "cat": "Math",
+        "gen": "To find how many feet of crepe paper James needs, calculate the perimeter of the rectangular fence:\n\n$$\n\\text{Perimeter} = 2 \\times (\\text{length} + \\text{width}) = 2 \\times (20 + 15) = 2 \\times 35 = 70\n$$\n\n**Answer: 70**"
+      },
+      {
+        "cat": "Math",
+        "gen": "To find the total amount Mark pays, we calculate the cost of the cars, the tax, and the registration fees.\n\n1. **Cost of cars**:  \n   $ 12 \\text{ cars} \\times \\$20,000 = \\$240,000 $\n\n2. **Tax (10% of car cost)**:  \n   $ 0.10 \\times \\$240,000 = \\$24,000 $\n\n3. **Registration fees**:  \n   $ 12 \\text{ cars} \\times \\$1,000 = \\$12,000 $\n\n**Total cost**:  \n$ \\$240,000 + \\$24,000 + \\$12,000 = \\boxed{276000} $"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Total people: 90  \n- Each group has 9 people  \n- Number of groups = $ \\frac{90}{9} = 10 $  \n- $ \\frac{3}{5} $ of the groups had members who brought back 2 seashells each  \n- So, $ \\frac{3}{5} \\times 10 = 6 $ groups brought back seashells  \n- Each of these 6 groups had 9 people, and each person brought 2 seashells  \n- Total seashells = $ 6 \\times 9 \\times 2 = 108 $\n\n**Answer: 108**"
+      },
+      {
+        "cat": "Math",
+        "gen": "To find the total cost of lunch at Subway:\n\n- Cost of foot-long fish sub = $40  \n- Cost of six-inch cold-cut combo sub = 3 \u00d7 $40 = $120  \n\nTotal cost = $40 + $120 = **$160**\n\n**Final answer: 160**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Johnny started with $20 and added $10, so he had:\n\n$$\n20 + 10 = 30\n$$\n\nThis amount tripled in a year:\n\n$$\n30 \\times 3 = 90\n$$\n\n**Final answer: 90**"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let the total number of votes be 80.\n\nThe winner got $ \\frac{3}{4} $ of the votes:\n\n$$\n\\frac{3}{4} \\times 80 = 60\n$$\n\nSo, the loser got:\n\n$$\n80 - 60 = 20\n$$\n\n**Answer: 20**"
+      },
+      {
+        "cat": "Math",
+        "gen": "To find the total cost Helen paid for the hotel and bus travels, we calculate each part separately and then add them together.\n\n### Hotel cost:\n- 3 nights at $80 per night:\n$$\n3 \\times 80 = 240\n$$\n\n### Bus cost:\n- Each bus trip is 10% of the hotel cost per night:\n$$\n0.10 \\times 80 = 8\n$$\n- She took 7 bus trips:\n$$\n7 \\times 8 = 56\n$$\n\n### Total cost:\n$$\n240 + 56 = 296\n$$\n\n**Answer: 296**"
+      },
+      {
+        "cat": "Math",
+        "gen": "We are given:\n\n- Price of a **diamond jewel** = $2000  \n- Price of a **gold jewel** = $ \\frac{4}{5} $ times the price of a diamond jewel  \n- Price of a **silver jewel** = $400 less than the price of a gold jewel  \n\n### Step 1: Find the price of the gold jewel  \n$$\n\\text{Gold jewel} = \\frac{4}{5} \\times 2000 = 1600\n$$\n\n### Step 2: Find the price of the silver jewel  \n$$\n\\text{Silver jewel} = 1600 - 400 = 1200\n$$\n\n### Step 3: Find the total price of all three jewels  \n$$\n\\text{Total} = 2000 + 1600 + 1200 = \\boxed{4800}\n$$"
+      },
+      {
+        "cat": "Math",
+        "gen": "Nani is 8 years old.  \nHis brother is twice his age: $ 2 \\times 8 = 16 $ years old.  \nNani's sister is 25% younger than him:  \n$ 25\\% $ of 8 is $ 0.25 \\times 8 = 2 $, so the sister is $ 8 - 2 = 6 $ years old.  \n\nTotal age = $ 8 + 16 + 6 = 30 $.\n\n**Answer: 30**"
+      },
+      {
+        "cat": "Math",
+        "gen": "The candle burns from 1:00 PM to 5:00 PM, which is 4 hours.  \nIt melts 2 cm every hour.  \n\nTotal melted = 4 hours \u00d7 2 cm/hour = **8 cm**\n\n**Answer: 8**"
+      },
+      {
+        "cat": "Math",
+        "gen": "To find the total cost of the potting soil, follow these steps:\n\n1. **Calculate the volume of one raised bed:**\n   $$\n   \\text{Volume} = \\text{width} \\times \\text{length} \\times \\text{height} = 2 \\times 8 \\times 2 = 32 \\text{ cubic feet}\n   $$\n\n2. **Calculate the total volume for 10 beds:**\n   $$\n   10 \\times 32 = 320 \\text{ cubic feet}\n   $$\n\n3. **Determine how many bags are needed:**\n   $$\n   \\frac{320}{2} = 160 \\text{ bags}\n   $$\n\n4. **Calculate the total cost:**\n   $$\n   160 \\times 12 = 1920\n   $$\n\n**Final Answer:** 1920"
+      },
+      {
+        "cat": "Math",
+        "gen": "Let's define:\n\n- Let $ r $ be the number of **red** balloons.\n- Let $ y $ be the number of **yellow** balloons.\n\nWe are given:\n\n- Each red balloon was hit with **2** pieces of bologna.\n- Each yellow balloon was hit with **3** pieces of bologna.\n- Total bologna thrown: **58**\n- Number of red balloons: **20**\n\nSo, the total bologna thrown is:\n\n$$\n2r + 3y = 58\n$$\n\nSubstitute $ r = 20 $:\n\n$$\n2(20) + 3y = 58 \\\\\n40 + 3y = 58 \\\\\n3y = 18 \\\\\ny = 6\n$$\n\n### Final Answer: **6**"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) thermal energy converted to potential energy\n\n**Explanation:**  \nIn regenerative braking systems, the kinetic energy of the moving vehicle is converted into electrical energy, which is then stored in the battery as chemical energy. However, the question asks about the type of energy conversion that occurs during braking. During braking, the kinetic"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) clay"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) water bath"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) 3%"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) They are different substances."
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) Rain gauge"
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) mass"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) a bird flying south for the winter"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D"
+      },
+      {
+        "cat": "ARC",
+        "gen": "B"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) parent isotopes"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) calcium (Ca)"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) decrease"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) wheel and axle"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) ozone."
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) month."
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) Dinosaurs lived on Earth before the mammals."
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) propulsion"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) mushrooms and bacteria"
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) weight."
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) Fe and O"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) take in nutrients."
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) smaller"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) leaf"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) hand lens"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) electrical conductivity"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) increasing the supply of fish with the use of fish farms"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) rock containing fossilized seashells found on a mountaintop"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) hand lens"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) a fulcrum"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) Petri dish, dissecting equipment, and spring scale"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) friction"
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) helium."
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) flashlights and extra batteries"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) a major earthquake happening in a mountain range"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) It was converted to thermal energy."
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) They are composed mostly of ice."
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) renewable resources"
+      },
+      {
+        "cat": "ARC",
+        "gen": "D) remove his number from the class result"
+      },
+      {
+        "cat": "ARC",
+        "gen": "A) a moon"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) Friction from the ground"
+      },
+      {
+        "cat": "ARC",
+        "gen": "C) Organize a river cleanup program."
+      },
+      {
+        "cat": "ARC",
+        "gen": "A\n\nA cross between a homozygous dominant tall plant (TT) and a homozygous recessive short plant (tt) will result in all offspring being heterozygous (Tt), which expresses the dominant tall phenotype. Therefore, 100% of the offspring will be tall."
+      },
+      {
+        "cat": "ARC",
+        "gen": "D"
+      },
+      {
+        "cat": "ARC",
+        "gen": "B) They are both waves."
       }
     ]
   }
